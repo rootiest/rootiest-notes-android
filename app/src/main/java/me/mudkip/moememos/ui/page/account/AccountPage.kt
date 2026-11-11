@@ -36,6 +36,7 @@ import androidx.navigation.NavHostController
 import com.skydoves.sandwich.onSuccess
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
+import me.mudkip.moememos.Brand
 import me.mudkip.moememos.R
 import me.mudkip.moememos.data.model.Account
 import me.mudkip.moememos.data.model.MemosAccount
@@ -138,7 +139,7 @@ fun AccountPage(
                     }
                 },
                 onExportLocalAccount = {
-                    val filename = "MoeMemos-Export-${exportTimestamp(Instant.now())}.zip"
+                    val filename = "${Brand.EXPORT_NAME}-Export-${exportTimestamp(Instant.now())}.zip"
                     exportLauncher.launch(filename)
                 },
                 onImportLocalAccount = {

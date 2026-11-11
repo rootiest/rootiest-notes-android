@@ -2,4 +2,6 @@
 <resources>
     <string name="wallpaper_colors">Кольори шпалер</string>
     <string name="wallpaper_colors_summary">Використовувати кольори шпалер замість Catppuccin</string>
+    <string name="based_on_moe_memos">Створено на основі Moe Memos</string>
+    <string name="source_code">Вихідний код</string>
 </resources>

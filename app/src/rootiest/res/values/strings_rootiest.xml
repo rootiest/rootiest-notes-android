@@ -3,4 +3,6 @@
 <resources>
     <string name="wallpaper_colors">Wallpaper colors</string>
     <string name="wallpaper_colors_summary">Use colors from your wallpaper instead of Catppuccin</string>
+    <string name="based_on_moe_memos">Based on Moe Memos</string>
+    <string name="source_code">Source code</string>
 </resources>

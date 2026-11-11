@@ -2,4 +2,6 @@
 <resources>
     <string name="wallpaper_colors">Couleurs du fond d’écran</string>
     <string name="wallpaper_colors_summary">Utiliser les couleurs de votre fond d’écran au lieu de Catppuccin</string>
+    <string name="based_on_moe_memos">Basé sur Moe Memos</string>
+    <string name="source_code">Code source</string>
 </resources>

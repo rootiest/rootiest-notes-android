@@ -2,4 +2,6 @@
 <resources>
     <string name="wallpaper_colors">Cores do papel de parede</string>
     <string name="wallpaper_colors_summary">Usar as cores do seu papel de parede em vez do Catppuccin</string>
+    <string name="based_on_moe_memos">Baseado no Moe Memos</string>
+    <string name="source_code">Código-fonte</string>
 </resources>
