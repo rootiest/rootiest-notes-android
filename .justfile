@@ -1,4 +1,4 @@
-# Justfile for MoeMemosAndroid
+# Justfile for Rootiest Notes (the rootiest flavor; add Upstream to a task name for Moe Memos as upstream ships it)
 # https://github.com/casey/just
 
 # List available commands
@@ -15,7 +15,7 @@ build-no-lint:
 
 # Run the app on a connected device or emulator
 dev:
-    ./gradlew installDebug
+    ./gradlew installRootiestDebug
 
 # Run lint checks
 lint:
@@ -35,9 +35,9 @@ run: build-no-lint dev
 
 # Create a release build
 release:
-    ./gradlew assembleRelease
+    ./gradlew assembleRootiestRelease
 
 # Generate APK
 apk:
-    ./gradlew assembleDebug
-    @echo "APK generated at app/build/outputs/apk/debug/app-debug.apk"
+    ./gradlew assembleRootiestDebug
+    @echo "APK generated at app/build/outputs/apk/rootiest/debug/app-rootiest-debug.apk"
