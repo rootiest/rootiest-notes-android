@@ -1,46 +1,108 @@
-# Moe Memos
+# Rootiest Notes for Android
 
-[![justforfunnoreally.dev badge](https://img.shields.io/badge/justforfunnoreally-dev-9ff)](https://justforfunnoreally.dev)
+<img alt="Rootiest Notes" src="https://pages.rootiest.fyi/icons/color/rootiest-notes.svg" width="128" height="128" />
 
-<img alt="Moe Memos" src="https://memos.moe/memos.png" width="160" height="160" />
+**Rootiest Notes** is the Android app for [Rootiest Notes](https://notes.rootiest.com), the Rootiest
+[✍️memos](https://github.com/usememos/memos) server. It's a modified version of [Moe Memos](https://memos.moe),
+so it also works with any other Memos server Moe Memos supports, or with notes kept only on the device.
 
-**Moe Memos** is an app to help you capture thoughts and ideas.
+## A modified version of Moe Memos
 
-You can use Moe Memos with either a self-hosted [✍️memos](https://github.com/usememos/memos) server or locally on your device (no server required).
+This app is based on [Moe Memos for Android](https://github.com/mudkipme/MoeMemosAndroid) by mudkip and its
+contributors. It was forked from Moe Memos 2.1.0 on 2026-11-11 and has been modified since. Moe Memos' authors haven't
+endorsed or reviewed it, so please report problems with this app to Rootiest, not to Moe Memos.
 
-**Note: Current Moe Memos version supports Memos 0.21.0, Memos 0.27.0 to 0.31.0, and Memos 26.10 to 26.11. Memos update may introduce breaking API changes. If you are using an unsupported version, it is recommended to use [Mortis](https://github.com/mudkipme/mortis) to convert the newer Memos API to the Memos 0.21.0 API and re-login in Moe Memos.**
+What it changes from Moe Memos:
 
-## Installation
+- **Name and identity:**
+  - It's called Rootiest Notes, with its own app ID (`dev.rootiest.notes`) and launcher icon.
+  - It installs alongside Moe Memos.
+- **Wording:** items are called notes instead of memos, in every language.
+- **Colors:**
+  - It uses the Rootiest palette: Catppuccin Mocha with a green accent in dark mode, and Latte with a flamingo accent in light mode.
+  - Settings > Preferences > *Wallpaper colors* switches to wallpaper colors on Android 12 and later.
+- **Sign-in and exports:**
+  - The sign-in page starts with `https://notes.rootiest.com`.
+  - Local exports are named `RootiestNotes-Export-<time>.zip`. They keep Moe Memos' format, so either app restores them.
+- **About:** Settings > About links to Moe Memos, this source code, the Rootiest privacy notices, and a Rootiest support ticket for reporting problems.
+- **Releases:** they're published here for [Obtainium](https://obtainium.imranr.dev). Moe Memos' GitHub workflows and store listing were removed.
 
-[<img src="https://fdroid.gitlab.io/artwork/badge/get-it-on.png"
-     alt="Get it on F-Droid"
-     height="80">](https://f-droid.org/packages/me.mudkip.moememos/)
-[<img src="https://play.google.com/intl/en_us/badges/images/generic/en-play-badge.png"
-     alt="Get it on Google Play"
-     height="80">](https://play.google.com/store/apps/details?id=me.mudkip.moememos)
+The git history has every change, with dates. All of them are in the `rootiest` build flavor (below), so Moe Memos'
+own code is changed only where it calls into the flavor.
 
-Or download and install the APK package from the [Releases section](https://github.com/mudkipme/MoeMemosAndroid/releases/latest).
+## Installing
 
-## Features
+In [Obtainium](https://obtainium.imranr.dev), add the app from `https://git.rootiest.dev/rootiest/rootiest-notes-android`
+with the APK filter `^rootiest-notes-[0-9]`. Each release is also on the
+[Releases page](https://git.rootiest.dev/rootiest/rootiest-notes-android/releases) as a signed APK.
 
-- Write memos like tweeting to yourself
-- Use Moe Memos locally on your device (with backup and restore) or sync with your own ✍️memos server
-- Offline-first experience with automatic sync when you are back online
-- Material You design with dynamic themes and themed icon
-- Rich memo content: Markdown editor and renderer, images, non-image attachments, and to-do items
-- Organize and find memos with tags, pinning, and search
-- Home screen widget and share sheet integration (text, images, and webpages)
-- View your memo activity with a progress graph
-- Full privacy protection, no data collection
+Release versions are Moe Memos' version plus a Rootiest revision. For example, `2.1.0-r1` is the first Rootiest release based on Moe Memos 2.1.0.
 
-Moe Memos is a third-party client for [✍️memos](https://github.com/usememos/memos) and both projects aren't affiliated with each other.
+## Building
 
-## Development
+You need JDK 17 or later and the Android SDK, with `sdk.dir` set in `local.properties` or `ANDROID_HOME` set.
 
-Moe Memos tends to keep minimal and optimized for best native experience. The Android version is developed with Kotlin and Jetpack Compose.
+```sh
+./gradlew assembleRootiestDebug   # app/build/outputs/apk/rootiest/debug/app-rootiest-debug.apk
+./gradlew installRootiestDebug    # onto a connected device
+./gradlew testRootiestDebugUnitTest
+```
 
-Any contributions are greatly appreciated.
+The app has two build flavors, set up in `app/rootiest.gradle`. `app/build.gradle` applies that file and is otherwise upstream's.
+
+| Flavor | Builds |
+|---|---|
+| `rootiest` (default) | Rootiest Notes, `dev.rootiest.notes` |
+| `upstream` | Moe Memos as upstream ships it, `me.mudkip.moememos`, to compare against |
+
+Where the Rootiest code lives:
+
+- **Resources:** `app/src/rootiest/` overrides upstream's resources and code hooks by name.
+- **Generated resources:** `scripts/brand.py` generates most of the overrides from upstream's files:
+  - the renamed strings
+  - the "note" wording, from `scripts/brand-wording.tsv`
+  - the launcher shortcuts
+  - the launcher icon, from [rootiest-icons](https://git.rootiest.dev/rootiest/rootiest-icons), expected next to this checkout
+- **Code hooks:** `Brand.kt`, `BrandColors.kt` and `AboutItems.kt` exist in both `app/src/rootiest/` and `app/src/upstream/`.
+  - The rootiest copies hold the Rootiest values.
+  - The upstream copies keep Moe Memos' values.
+
+`python3 scripts/brand.py --check` reports any generated file that's out of date.
+
+## Updating to a new Moe Memos release
+
+1. Merge the upstream release on a branch:
+
+   ```sh
+   git fetch upstream --tags
+   git merge <tag>
+   ```
+
+2. Run `python3 scripts/brand.py`.
+   - If upstream added or reworded a string that mentions a memo, the script stops and names it.
+   - Add or update that string's row in `scripts/brand-wording.tsv`, then run the script again.
+3. Review `git diff app/src/rootiest`.
+4. Check that the hooks still match upstream's code: `Theme.kt`, the widgets, `SettingsPage.kt`, `LoginPage.kt` and `AccountPage.kt`.
+5. Reset `rootiestRevision` in `app/rootiest.gradle` to 1.
+6. Build both flavors and run the tests, then open a pull request.
+
+## Releases
+
+Releases are signed with the Rootiest Notes release key, which is never in this repository.
+
+- **Where the key is set:** the Gradle property `rootiest.notes.signing` in `~/.gradle/gradle.properties` names a properties file with `storeFile`, `storePassword`, `keyAlias` and `keyPassword`.
+- **Without the property:** release builds are signed with the debug key. They still install for testing, but `scripts/release.sh` refuses to publish them, because it checks for the release certificate pinned in the script.
+
+To release:
+
+1. Raise `rootiestRevision` in `app/rootiest.gradle` (or merge a new upstream release) through a pull request.
+2. On `main`, run `scripts/release.sh --dry-run`, then `scripts/release.sh`.
+
+It publishes `rootiest-notes-<version>.apk` as the Gitea release `v<version>`, with the pull requests merged since the
+last release as its notes. The Google Play bundle is left in `build/play/`.
 
 ## License
 
-The Android version of Moe Memos is under [GPLv3](LICENSE).
+Rootiest Notes for Android is free software under the [GNU General Public License v3](LICENSE), like Moe Memos.
+Copyright © Moe Memos' authors, and © 2026 Rootiest for the changes listed above. Moe Memos is a third-party
+client for memos, and neither project is affiliated with memos.

@@ -2,4 +2,6 @@
 <resources>
     <string name="wallpaper_colors">Цвета обоев</string>
     <string name="wallpaper_colors_summary">Использовать цвета обоев вместо Catppuccin</string>
+    <string name="based_on_moe_memos">Основано на Moe Memos</string>
+    <string name="source_code">Исходный код</string>
 </resources>

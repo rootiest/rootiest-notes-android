@@ -2,4 +2,6 @@
 <resources>
     <string name="wallpaper_colors">壁紙の色</string>
     <string name="wallpaper_colors_summary">Catppuccin の代わりに壁紙の色を使用します</string>
+    <string name="based_on_moe_memos">Moe Memos をベースにしています</string>
+    <string name="source_code">ソースコード</string>
 </resources>
