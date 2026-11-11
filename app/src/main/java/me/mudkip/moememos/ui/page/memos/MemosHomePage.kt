@@ -88,7 +88,7 @@ private fun MemosHomePageContent(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text(text = R.string.memos.string) },
+                title = { Text(text = R.string.moe_memos.string) },
                 navigationIcon = {
                     if (drawerState != null) {
                         ActionIconButton(label = R.string.menu.string, onClick = { scope.launch { drawerState.open() } }) {

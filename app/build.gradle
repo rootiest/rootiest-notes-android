@@ -145,3 +145,6 @@ dependencies {
 ksp {
     arg("room.schemaLocation", "$projectDir/schemas")
 }
+
+// Rootiest Notes: the brand flavors, signing and version suffix.
+apply from: "rootiest.gradle"
