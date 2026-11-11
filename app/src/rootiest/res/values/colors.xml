@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The window behind the app while it starts: Catppuccin Latte base, as in BrandColors.kt. Added for the rootiest build flavor on 2026-11-11. -->
+<resources>
+    <color name="windowBackground">#FFEFF1F5</color>
+</resources>

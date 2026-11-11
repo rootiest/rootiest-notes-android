@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Rootiest Notes strings, added for the rootiest build flavor on 2026-11-11. -->
+<resources>
+    <string name="wallpaper_colors">Wallpaper colors</string>
+    <string name="wallpaper_colors_summary">Use colors from your wallpaper instead of Catppuccin</string>
+</resources>

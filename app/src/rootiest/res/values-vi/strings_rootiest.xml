@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="wallpaper_colors">Màu hình nền</string>
+    <string name="wallpaper_colors_summary">Dùng màu từ hình nền thay cho Catppuccin</string>
+</resources>

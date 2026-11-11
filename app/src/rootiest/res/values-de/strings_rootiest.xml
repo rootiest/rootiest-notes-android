@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="wallpaper_colors">Hintergrundfarben</string>
+    <string name="wallpaper_colors_summary">Farben deines Hintergrundbilds statt Catppuccin verwenden</string>
+</resources>

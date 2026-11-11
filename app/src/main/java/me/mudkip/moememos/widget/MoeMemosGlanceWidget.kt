@@ -20,6 +20,7 @@ import androidx.glance.ColorFilter
 import androidx.glance.GlanceId
 import androidx.glance.GlanceModifier
 import androidx.glance.GlanceTheme
+import androidx.glance.color.ColorProviders
 import androidx.glance.Image
 import androidx.glance.ImageProvider
 import androidx.glance.action.ActionParameters
@@ -61,6 +62,7 @@ import me.mudkip.moememos.data.model.MemoEditGesture
 import me.mudkip.moememos.data.model.MemoVisibility
 import me.mudkip.moememos.data.service.MemoService
 import me.mudkip.moememos.ext.settingsDataStore
+import me.mudkip.moememos.ui.theme.brandWidgetColors
 import me.mudkip.moememos.util.AppLanguage
 import me.mudkip.moememos.util.hasCustomTag
 import timber.log.Timber
@@ -81,7 +83,9 @@ class MoeMemosGlanceWidget : GlanceAppWidget() {
             .firstOrNull { it.accountKey == settings.currentUser }
             ?.settings?.editGesture == MemoEditGesture.SINGLE
 
-        provideContent(createContent(AppLanguage.wrap(context), memoService, openInEditor))
+        val colors = brandWidgetColors(context)
+
+        provideContent(createContent(AppLanguage.wrap(context), memoService, openInEditor, colors))
     }
 
     // Keep composable lambda captures outside the coroutine state machine so Compose
@@ -89,10 +93,11 @@ class MoeMemosGlanceWidget : GlanceAppWidget() {
     private fun createContent(
         context: Context,
         memoService: MemoService,
-        openInEditor: Boolean
+        openInEditor: Boolean,
+        colors: ColorProviders?
     ): @Composable () -> Unit = {
         val prefs = currentState<Preferences>()
-        GlanceTheme {
+        GlanceTheme(colors = colors ?: GlanceTheme.colors) {
             WidgetContent(context, memoService, prefs, openInEditor)
         }
     }
