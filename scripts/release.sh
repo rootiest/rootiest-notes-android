@@ -11,7 +11,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.." >/dev/null
 REPO=rootiest/rootiest-notes-android
 # SHA-256 of the release certificate: an APK signed with anything else (the debug key) is never published.
-CERT=
+CERT=e622a024efe3a6b254a95a4715a700f40bdf84ff5920f3732f3e3e6683438220
 die() { echo "release: $*" >&2; exit 1; }
 
 dry=0
@@ -20,7 +20,6 @@ case "$*" in
   "") ;;
   *) die "unknown argument '$*' (--dry-run or --help)" ;;
 esac
-[ -n "$CERT" ] || die "no release certificate pinned: set CERT in $0 to the release key's SHA-256 (README, \"Releases\")"
 
 upstream=$(sed -n 's/^ *versionName = "\(.*\)"$/\1/p' app/build.gradle)
 revision=$(sed -n 's/^def rootiestRevision = \([0-9]*\)$/\1/p' app/rootiest.gradle)
