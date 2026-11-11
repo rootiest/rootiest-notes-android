@@ -1,7 +1,9 @@
 package me.mudkip.moememos.ui.theme
 
-// Rootiest Notes colors, added for the rootiest build flavor on 2026-11-11: Catppuccin, Latte when light and Mocha when
-// dark, as on the other Rootiest apps. On Android 12 and later a setting switches back to wallpaper (dynamic) colors.
+// Rootiest Notes colors, added for the rootiest build flavor on 2026-11-11: the Rootiest palette every Rootiest
+// service shares (rootiest-icons themes/palette.toml), Catppuccin Mocha with the green accent when dark and Latte with
+// the flamingo accent when light. The roles follow its Memos theme (themes/memos.css), so the app matches
+// notes.rootiest.com. On Android 12 and later a setting switches back to wallpaper (dynamic) colors.
 // The upstream flavor has a file of the same name whose hooks keep Moe Memos' own colors.
 
 import android.content.Context
@@ -25,9 +27,10 @@ import me.mudkip.moememos.ext.string
 import me.mudkip.moememos.ui.page.settings.SettingSwitchItem
 import me.mudkip.moememos.widget.WidgetUpdater
 
-// ── Palettes ──────────────────────────────────────────────────────────────────────────────────────────────────────
+// ── Palette ───────────────────────────────────────────────────────────────────────────────────────────────────────
 
-private class Catppuccin(
+// One mode of the Rootiest palette: the Catppuccin colors it uses and its roles ([roles.*] in palette.toml).
+private class Mode(
     val base: Color,
     val mantle: Color,
     val crust: Color,
@@ -36,30 +39,15 @@ private class Catppuccin(
     val overlay0: Color,
     val subtext0: Color,
     val text: Color,
-    val mauve: Color,
-    val lavender: Color,
-    val blue: Color,
-    val teal: Color,
     val red: Color,
+    val teal: Color,
+    val accent: Color,      // fills: buttons, highlights, badges
+    val onAccent: Color,    // text on an accent fill
+    val accentText: Color,  // accent-colored text on base
+    val link: Color,
 )
 
-private val Latte = Catppuccin(
-    base = Color(0xFFEFF1F5),
-    mantle = Color(0xFFE6E9EF),
-    crust = Color(0xFFDCE0E8),
-    surface0 = Color(0xFFCCD0DA),
-    surface1 = Color(0xFFBCC0CC),
-    overlay0 = Color(0xFF9CA0B0),
-    subtext0 = Color(0xFF6C6F85),
-    text = Color(0xFF4C4F69),
-    mauve = Color(0xFF8839EF),
-    lavender = Color(0xFF7287FD),
-    blue = Color(0xFF1E66F5),
-    teal = Color(0xFF179299),
-    red = Color(0xFFD20F39),
-)
-
-private val Mocha = Catppuccin(
+private val Dark = Mode(
     base = Color(0xFF1E1E2E),
     mantle = Color(0xFF181825),
     crust = Color(0xFF11111B),
@@ -68,38 +56,55 @@ private val Mocha = Catppuccin(
     overlay0 = Color(0xFF6C7086),
     subtext0 = Color(0xFFA6ADC8),
     text = Color(0xFFCDD6F4),
-    mauve = Color(0xFFCBA6F7),
-    lavender = Color(0xFFB4BEFE),
-    blue = Color(0xFF89B4FA),
-    teal = Color(0xFF94E2D5),
     red = Color(0xFFF38BA8),
+    teal = Color(0xFF94E2D5),
+    accent = Color(0xFFA6E3A1),      // green
+    onAccent = Color(0xFF11111B),    // crust
+    accentText = Color(0xFFA6E3A1),  // green
+    link = Color(0xFF89B4FA),        // blue
+)
+
+private val Light = Mode(
+    base = Color(0xFFEFF1F5),
+    mantle = Color(0xFFE6E9EF),
+    crust = Color(0xFFDCE0E8),
+    surface0 = Color(0xFFCCD0DA),
+    surface1 = Color(0xFFBCC0CC),
+    overlay0 = Color(0xFF9CA0B0),
+    subtext0 = Color(0xFF6C6F85),
+    text = Color(0xFF4C4F69),
+    red = Color(0xFFD20F39),
+    teal = Color(0xFF179299),
+    accent = Color(0xFFDD7878),      // flamingo: 2.6:1 on base, so for fills only
+    onAccent = Color(0xFF11111B),    // Mocha crust: 6.3:1 on flamingo
+    accentText = Color(0xFF9B5454),  // flamingo darkened 30%: 4.9:1 on base
+    link = Color(0xFF1E66F5),        // blue
 )
 
 // ── Color schemes ─────────────────────────────────────────────────────────────────────────────────────────────────
 
-// Material roles from a Catppuccin flavor: mauve is the accent, containers are the accent mixed into base, and the
-// surface containers step through Catppuccin's layers (cards use the highest: surface0 on Mocha, a light gray on Latte).
-private fun Catppuccin.scheme(dark: Boolean, inverse: Catppuccin): ColorScheme {
-    fun tint(color: Color, amount: Float) = lerp(base, color, amount)
-    val onAccent = if (dark) crust else base
-    val mix = if (dark) 0.3f else 0.2f
-    return (if (dark) darkColorScheme() else lightColorScheme()).copy(
-        primary = mauve,
-        onPrimary = onAccent,
-        primaryContainer = tint(mauve, mix),
-        onPrimaryContainer = text,
-        inversePrimary = inverse.mauve,
-        secondary = blue,
-        onSecondary = onAccent,
-        secondaryContainer = tint(lavender, mix),
+// Material roles from a mode, as the Memos theme maps them. Material's primary is drawn both as text (text buttons,
+// links, the pinned-note border) and as fills behind onPrimary, so it is the readable accent text; the container roles
+// (the new-note button, highlights) take the accent fill. Cards, menus and dialogs are mantle on base, selections
+// (the drawer's current item, chosen chips) surface0, borders surface0 and inputs surface1.
+private fun Mode.scheme(dark: Boolean, inverse: Mode): ColorScheme =
+    (if (dark) darkColorScheme() else lightColorScheme()).copy(
+        primary = accentText,
+        onPrimary = if (dark) onAccent else base,
+        primaryContainer = accent,
+        onPrimaryContainer = onAccent,
+        inversePrimary = inverse.accentText,
+        secondary = link,
+        onSecondary = if (dark) crust else base,
+        secondaryContainer = surface0,
         onSecondaryContainer = text,
         tertiary = teal,
-        onTertiary = onAccent,
-        tertiaryContainer = tint(teal, mix),
+        onTertiary = if (dark) crust else base,
+        tertiaryContainer = lerp(base, teal, 0.25f),
         onTertiaryContainer = text,
         error = red,
-        onError = onAccent,
-        errorContainer = tint(red, mix),
+        onError = crust,
+        errorContainer = lerp(base, red, 0.25f),
         onErrorContainer = text,
         background = base,
         onBackground = text,
@@ -107,23 +112,22 @@ private fun Catppuccin.scheme(dark: Boolean, inverse: Catppuccin): ColorScheme {
         onSurface = text,
         surfaceVariant = surface0,
         onSurfaceVariant = subtext0,
-        surfaceTint = mauve,
+        surfaceTint = accentText,
         inverseSurface = text,
         inverseOnSurface = base,
         outline = overlay0,
-        outlineVariant = surface1,
+        outlineVariant = surface0,
         surfaceDim = crust,
-        surfaceBright = if (dark) surface1 else base,
-        surfaceContainerLowest = if (dark) crust else lerp(base, Color.White, 0.6f),
+        surfaceBright = if (dark) surface0 else base,
+        surfaceContainerLowest = if (dark) crust else base,
         surfaceContainerLow = mantle,
-        surfaceContainer = if (dark) lerp(base, surface0, 0.5f) else lerp(mantle, crust, 0.5f),
-        surfaceContainerHigh = if (dark) lerp(base, surface0, 0.75f) else crust,
-        surfaceContainerHighest = if (dark) surface0 else lerp(crust, surface0, 0.35f),
+        surfaceContainer = mantle,
+        surfaceContainerHigh = mantle,
+        surfaceContainerHighest = mantle,
     )
-}
 
-private val LightScheme = Latte.scheme(dark = false, inverse = Mocha)
-private val DarkScheme = Mocha.scheme(dark = true, inverse = Latte)
+private val LightScheme = Light.scheme(dark = false, inverse = Dark)
+private val DarkScheme = Dark.scheme(dark = true, inverse = Light)
 
 // ── Wallpaper-colors setting ──────────────────────────────────────────────────────────────────────────────────────
 
