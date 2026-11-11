@@ -59,6 +59,7 @@ import me.mudkip.moememos.ui.page.common.RouteName
 import me.mudkip.moememos.ui.security.AppLockAuthenticator
 import me.mudkip.moememos.ui.security.AppLockSession
 import me.mudkip.moememos.ui.security.findFragmentActivity
+import me.mudkip.moememos.ui.theme.BrandColorsSetting
 import me.mudkip.moememos.util.AppLanguage
 import me.mudkip.moememos.viewmodel.LocalUserState
 import me.mudkip.moememos.widget.WidgetUpdater
@@ -295,6 +296,10 @@ fun SettingsPage(
                 ) {
                     showLanguageDialog = true
                 }
+            }
+
+            item {
+                BrandColorsSetting()
             }
 
             item {

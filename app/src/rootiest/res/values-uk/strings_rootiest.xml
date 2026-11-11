@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="wallpaper_colors">Кольори шпалер</string>
+    <string name="wallpaper_colors_summary">Використовувати кольори шпалер замість Catppuccin</string>
+</resources>

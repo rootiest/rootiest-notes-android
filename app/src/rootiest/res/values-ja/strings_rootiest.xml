@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="wallpaper_colors">壁紙の色</string>
+    <string name="wallpaper_colors_summary">Catppuccin の代わりに壁紙の色を使用します</string>
+</resources>

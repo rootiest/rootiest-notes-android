@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="wallpaper_colors">Cores do papel de parede</string>
+    <string name="wallpaper_colors_summary">Usar as cores do seu papel de parede em vez do Catppuccin</string>
+</resources>
