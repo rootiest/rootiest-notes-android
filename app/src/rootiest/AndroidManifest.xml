@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Merged over upstream's manifest for the rootiest build flavor, added on 2026-11-11.
+
+     The launcher shows the short "Notes" (the home screen's title, in the app's language) because "Rootiest Notes" is
+     cut off under the icon. The app keeps its full name everywhere else (Settings > Apps, the app switcher, Obtainium),
+     as Rootiest Status does. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application>
+        <activity
+            android:name="me.mudkip.moememos.MainActivity"
+            android:label="@string/memos" />
+    </application>
+</manifest>
