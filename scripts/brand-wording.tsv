@@ -1,0 +1,281 @@
+# locale	string	upstream text	Rootiest Notes text (= keeps upstream's, with only the app name changed)
+values-de	app_name	MoeMemos	=
+values-de	memos	Memos	Notizen
+values-de	new_memo	Neues Memo	Neue Notiz
+values-de	memo	Memo	Notiz
+values-de	about	Über Moe Memos	=
+values-de	remove_client_certificate_message	Moe Memos wird das ausgewählte Clientzertifikat nicht mehr verwenden.	=
+values-de	input_login_information	Bitte gib die Anmeldeinformationen von deinem \n[✍️memos](https://github.com/usememos/memos)-Server ein.	=
+values-de	delete_this_memo	Dieses Memo löschen?	Diese Notiz löschen?
+values-de	memos_supported_versions	Moe Memos unterstützt nur Memos %1$s und Memos %2$s bis %3$s.	=
+values-de	unsupported_memos_version_title	Nicht unterstützte Memos-Version	=
+values-de	memos_login_version_higher_warning	Deine Memos-Version ist höher als die von Moe Memos unterstützten Versionen. Es kann zu Kompatibilitätsproblemen kommen. Bitte prüfe vor dem Fortfahren die Website von Moe Memos.	=
+values-de	memos_sync_version_higher_warning	Deine Memos-Version ist höher als die von Moe Memos unterstützten Versionen. Erzwungenes Synchronisieren kann nicht synchronisierte Daten beschädigen. Bitte prüfe vor dem Fortfahren die Website von Moe Memos.	=
+values-de	add_memos_account	Memos-Konto hinzufügen	=
+values-de	local_account_description	Memos nur auf diesem Gerät speichern.	Notizen nur auf diesem Gerät speichern.
+values-de	memos_account_description	Mit einem Memos-Server verbinden, um Daten zu synchronisieren.	=
+values-de	memo_sync_pending	Memo nicht synchronisiert	Notiz nicht synchronisiert
+values-de	memos_widget_title	Memos	Notizen
+values-de	memory_widget_description	Zeigt ein zufälliges Memo aus deiner Zeitleiste.	Zeigt eine zufällige Notiz aus deiner Zeitleiste.
+values-de	no_memos	Keine Memos gefunden	Keine Notizen gefunden
+values-de	memo_not_found	Memo nicht gefunden	Notiz nicht gefunden
+values-de	app_lock_summary	Beim Öffnen von Moe Memos Fingerabdruck, Gesichtserkennung oder Geräte-PIN verlangen.	=
+values-de	app_lock_prompt_title	Moe Memos entsperren	=
+values-de	app_lock_authentication_required	Authentifizierung ist erforderlich, um deine Memos anzuzeigen.	Authentifizierung ist erforderlich, um deine Notizen anzuzeigen.
+values-de	local_network_access_denied	Erlaube in den Einstellungen den Zugriff auf Geräte in der Nähe, um deinen Memos-Server im lokalen Netzwerk zu erreichen, und versuche es erneut. Deine gespeicherten Memos bleiben offline verfügbar.	Erlaube in den Einstellungen den Zugriff auf Geräte in der Nähe, um deinen Memos-Server im lokalen Netzwerk zu erreichen, und versuche es erneut. Deine gespeicherten Notizen bleiben offline verfügbar.
+values-de	failed_to_load_memos	Memos konnten nicht geladen werden	Notizen konnten nicht geladen werden
+values-de	select_memo	Wähle ein Memo zum Lesen aus.	Wähle eine Notiz zum Lesen aus.
+values-fr	app_name	MoeMemos	=
+values-fr	memos	Memos	Notes
+values-fr	new_memo	Nouveau Memo	Nouvelle note
+values-fr	memo	Memo	Note
+values-fr	about	À propos de Moe Memos	=
+values-fr	input_login_information	Veuillez saisir les informations de connexion de votre serveur \n[✍️memos](https://github.com/usememos/memos).	=
+values-fr	delete_this_memo	Supprimer ce memo ?	Supprimer cette note ?
+values-fr	memos_supported_versions	Moe Memos prend uniquement en charge Memos %1$s et Memos %2$s à %3$s.	=
+values-fr	unsupported_memos_version_title	Version de Memos non prise en charge	=
+values-fr	memos_login_version_higher_warning	Votre version de Memos est supérieure aux versions prises en charge par Moe Memos. Des problèmes de compatibilité peuvent survenir. Veuillez consulter le site de Moe Memos avant de continuer.	=
+values-fr	memos_sync_version_higher_warning	Votre version de Memos est supérieure aux versions prises en charge par Moe Memos. Forcer la synchronisation peut corrompre les données non synchronisées. Veuillez consulter le site de Moe Memos avant de continuer.	=
+values-fr	add_memos_account	Ajouter un compte Memos	=
+values-fr	local_account_description	Stocker les memos uniquement sur cet appareil.	Stocker les notes uniquement sur cet appareil.
+values-fr	memos_account_description	Se connecter à un serveur Memos pour synchroniser les données.	=
+values-fr	memo_sync_pending	Memo non synchronisé	Note non synchronisée
+values-fr	memos_widget_title	Memos	Notes
+values-fr	memory_widget_description	Affiche un memo aléatoire de votre chronologie.	Affiche une note aléatoire de votre chronologie.
+values-fr	no_memos	Aucun memo trouvé	Aucune note trouvée
+values-fr	memo_not_found	Memo introuvable	Note introuvable
+values-fr	app_lock_summary	Exiger l’empreinte digitale, la reconnaissance faciale ou le code de l’appareil à l’ouverture de Moe Memos.	=
+values-fr	app_lock_prompt_title	Déverrouiller Moe Memos	=
+values-fr	app_lock_authentication_required	Une authentification est nécessaire pour afficher vos memos.	Une authentification est nécessaire pour afficher vos notes.
+values-fr	local_network_access_denied	Autorisez l’accès aux appareils à proximité dans les paramètres pour vous connecter à votre serveur Memos sur le réseau local, puis réessayez. Vos mémos enregistrés restent disponibles hors ligne.	Autorisez l’accès aux appareils à proximité dans les paramètres pour vous connecter à votre serveur Memos sur le réseau local, puis réessayez. Vos notes enregistrées restent disponibles hors ligne.
+values-it	app_name	MoeMemos	=
+values-it	memos	Memos	Note
+values-it	new_memo	Nuovo Memo	Nuova nota
+values-it	memo	Memo	Nota
+values-it	about	Info su Moe Memos	=
+values-it	input_login_information	Inserisci le informazioni di accesso del tuo \n[✍️memos](https://github.com/usememos/memos) server.	=
+values-it	delete_this_memo	Elimina questo memo?	Elimina questa nota?
+values-it	memos_supported_versions	Moe Memos supporta solo Memos %1$s e Memos %2$s a %3$s.	=
+values-it	unsupported_memos_version_title	Versione di Memos non supportata	=
+values-it	memos_login_version_higher_warning	La tua versione di Memos è più alta delle versioni supportate da Moe Memos. Potrebbero verificarsi problemi di compatibilità. Controlla il sito di Moe Memos prima di continuare.	=
+values-it	memos_sync_version_higher_warning	La tua versione di Memos è più alta delle versioni supportate da Moe Memos. Forzare la sincronizzazione potrebbe corrompere i dati non sincronizzati. Controlla il sito di Moe Memos prima di continuare.	=
+values-it	add_memos_account	Aggiungi account Memos	=
+values-it	local_account_description	Salva i memo solo su questo dispositivo.	Salva le note solo su questo dispositivo.
+values-it	memos_account_description	Connettiti a un server Memos per sincronizzare i dati.	=
+values-it	memo_sync_pending	Memo non sincronizzato	Nota non sincronizzata
+values-it	memos_widget_title	Memos	Note
+values-it	memory_widget_description	Mostra un memo casuale dalla cronologia.	Mostra una nota casuale dalla cronologia.
+values-it	no_memos	Nessun memo trovato	Nessuna nota trovata
+values-it	memo_not_found	Memo non trovato	Nota non trovata
+values-it	app_lock_summary	Richiedi impronta digitale, riconoscimento del volto o codice del dispositivo all’apertura di Moe Memos.	=
+values-it	app_lock_prompt_title	Sblocca Moe Memos	=
+values-it	app_lock_authentication_required	È richiesta l’autenticazione per visualizzare i tuoi memo.	È richiesta l’autenticazione per visualizzare le tue note.
+values-it	pinned_only	Solo memo fissati	Solo note fissate
+values-it	local_network_access_denied	Consenti l’accesso ai dispositivi nelle vicinanze nelle impostazioni per connetterti al server Memos sulla rete locale, poi riprova. I memo salvati restano disponibili offline.	Consenti l’accesso ai dispositivi nelle vicinanze nelle impostazioni per connetterti al server Memos sulla rete locale, poi riprova. Le note salvate restano disponibili offline.
+values-it	failed_to_load_memos	Impossibile caricare i memo	Impossibile caricare le note
+values-it	select_memo	Seleziona un memo da leggere	Seleziona una nota da leggere
+values-ja	app_name	MoeMemos	=
+values-ja	memos	メモ	=
+values-ja	new_memo	新しいメモ	=
+values-ja	memo	メモ	=
+values-ja	about	Moe Memos について	=
+values-ja	input_login_information	[✍️memos](https://github.com/usememos/memos) サーバーのログイン情報を入力してください。	=
+values-ja	memos_supported_versions	Moe Memos がサポートする Memos は %1$s と %2$s〜%3$s のみです。	=
+values-ja	unsupported_memos_version_title	サポート対象外のMemosバージョン	=
+values-ja	memos_login_version_higher_warning	お使いの Memos バージョンは Moe Memos のサポート対象より新しいため、互換性の問題が発生する可能性があります。続行する前に Moe Memos のWebサイトで対応状況を確認してください。	=
+values-ja	memos_sync_version_higher_warning	お使いの Memos バージョンは Moe Memos のサポート対象より新しいため、強制同期すると未同期データが破損する可能性があります。続行する前に Moe Memos のWebサイトで対応状況を確認してください。	=
+values-ja	add_memos_account	Memosアカウントの追加	=
+values-ja	memos_account_description	Memosサーバーと同期する	=
+values-ja	app_lock_summary	Moe Memos を開くときに、指紋、顔認証、または端末のロック解除方法を要求します。	=
+values-ja	app_lock_prompt_title	Moe Memos のロック解除	=
+values-ja	local_network_access_denied	設定で「付近のデバイス」へのアクセスを許可してから、ローカルネットワーク上の Memos サーバーへの接続を再試行してください。保存済みのメモはオフラインでも利用できます。	=
+values-pt-rBR	app_name	MoeMemos	=
+values-pt-rBR	memos	Memos	Notas
+values-pt-rBR	new_memo	Novo Memo	Nova nota
+values-pt-rBR	memo	Memo	Nota
+values-pt-rBR	about	Sobre o Moe Memos	=
+values-pt-rBR	input_login_information	Por favor, insira as informações de login do seu servidor \n[✍️memos](https://github.com/usememos/memos).	=
+values-pt-rBR	delete_this_memo	Excluir este Memo?	Excluir esta nota?
+values-pt-rBR	memos_supported_versions	O Moe Memos suporta apenas as versões %1$s e %2$s a %3$s do Memos.	=
+values-pt-rBR	unsupported_memos_version_title	Versão do Memos Não Suportada	=
+values-pt-rBR	memos_login_version_higher_warning	Sua versão do Memos é mais recente que as versões suportadas pelo Moe Memos. Problemas de compatibilidade podem ocorrer. Verifique o website do Moe Memos antes de continuar.	=
+values-pt-rBR	memos_sync_version_higher_warning	Sua versão do Memos é mais recente que as versões suportadas pelo Moe Memos. A sincronização forçada pode corromper dados não sincronizados. Verifique o website do Moe Memos antes de continuar.	=
+values-pt-rBR	add_memos_account	Adicionar Conta do Memos	=
+values-pt-rBR	local_account_description	Armazene memos apenas neste dispositivo.	Armazene notas apenas neste dispositivo.
+values-pt-rBR	memos_account_description	Conecte a um servidor Memos para sincronizar dados.	=
+values-pt-rBR	memo_sync_pending	Memo não sincronizado	Nota não sincronizada
+values-pt-rBR	memos_widget_title	Memos	Notas
+values-pt-rBR	memory_widget_description	Exibe um memo aleatório da sua linha do tempo.	Exibe uma nota aleatória da sua linha do tempo.
+values-pt-rBR	no_memos	Nenhum memo encontrado	Nenhuma nota encontrada
+values-pt-rBR	memo_not_found	Memo não encontrado	Nota não encontrada
+values-pt-rBR	app_lock_summary	Exigir impressão digital, reconhecimento facial ou senha do dispositivo ao abrir o Moe Memos.	=
+values-pt-rBR	app_lock_prompt_title	Desbloquear Moe Memos	=
+values-pt-rBR	app_lock_authentication_required	A autenticação é necessária para ver seus memos.	A autenticação é necessária para ver suas notas.
+values-pt-rBR	pinned_only	Somente memos fixados	Somente notas fixadas
+values-pt-rBR	local_network_access_denied	Permita o acesso a dispositivos próximos nas configurações para conectar ao servidor Memos na rede local e tente novamente. Seus memos salvos continuam disponíveis offline.	Permita o acesso a dispositivos próximos nas configurações para conectar ao servidor Memos na rede local e tente novamente. Suas notas salvas continuam disponíveis offline.
+values-ru	app_name	MoeMemos	=
+values-ru	memos	Memos	Заметки
+values-ru	new_memo	Новая Заметка	=
+values-ru	memo	Заметка	=
+values-ru	about	О Moe Memos	=
+values-ru	input_login_information	Пожалуйста, введите регистрационные данные вашего \n[✍️memos](https://github.com/usememos/memos) сервера.	=
+values-ru	memos_supported_versions	Moe Memos поддерживает только Memos %1$s и Memos %2$s–%3$s.	=
+values-ru	unsupported_memos_version_title	Неподдерживаемая версия Memos	=
+values-ru	memos_login_version_higher_warning	Ваша версия Memos выше версий, поддерживаемых Moe Memos. Возможны проблемы совместимости. Перед продолжением проверьте сайт Moe Memos.	=
+values-ru	memos_sync_version_higher_warning	Ваша версия Memos выше версий, поддерживаемых Moe Memos. Принудительная синхронизация может повредить несинхронизированные данные. Перед продолжением проверьте сайт Moe Memos.	=
+values-ru	add_memos_account	Добавить аккаунт Memos	=
+values-ru	memos_account_description	Подключитесь к серверу Memos для синхронизации данных.	=
+values-ru	app_lock_summary	Требовать отпечаток пальца, распознавание лица или пароль устройства при открытии Moe Memos.	=
+values-ru	app_lock_prompt_title	Разблокировать Moe Memos	=
+values-ru	app_lock_authentication_required	Для просмотра ваших memo требуется аутентификация.	Для просмотра ваших заметок требуется аутентификация.
+values-ru	local_network_access_denied	Разрешите доступ к устройствам поблизости в настройках, чтобы подключиться к серверу Memos в локальной сети, и повторите попытку. Сохранённые заметки остаются доступными без интернета.	=
+values-tr	app_name	MoeMemos	=
+values-tr	memos	Notlar	=
+values-tr	new_memo	Yeni Not	=
+values-tr	memo	Not	=
+values-tr	about	Moe Memos Hakkında	=
+values-tr	input_login_information	Lütfen \n[✍️notlarınızın](https://github.com/usememos/memos) sunucusunun giriş bilgilerini girin.	=
+values-tr	memos_supported_versions	Moe Memos yalnızca Memos %1$s ve Memos %2$s-%3$s sürümlerini destekler.	=
+values-tr	unsupported_memos_version_title	Desteklenmeyen Memos sürümü	=
+values-tr	memos_login_version_higher_warning	Memos sürümünüz, Moe Memos tarafından desteklenen sürümlerden daha yüksek. Uyumluluk sorunları olabilir. Devam etmeden önce Moe Memos web sitesini kontrol edin.	=
+values-tr	memos_sync_version_higher_warning	Memos sürümünüz, Moe Memos tarafından desteklenen sürümlerden daha yüksek. Senkronizasyonu zorlamak, senkronize edilmemiş verilerin bozulmasına neden olabilir. Devam etmeden önce Moe Memos web sitesini kontrol edin.	=
+values-tr	add_memos_account	Memos hesabı ekle	=
+values-tr	memos_account_description	Verileri senkronize etmek için bir Memos sunucusuna bağlanın.	=
+values-tr	app_lock_summary	Moe Memos açılırken parmak izi, yüz tanıma veya cihaz parolası iste.	=
+values-tr	app_lock_prompt_title	Moe Memos kilidini aç	=
+values-tr	app_lock_authentication_required	Memolarınızı görüntülemek için kimlik doğrulaması gerekiyor.	Notlarınızı görüntülemek için kimlik doğrulaması gerekiyor.
+values-tr	local_network_access_denied	Yerel ağdaki Memos sunucunuza bağlanmak için Ayarlar üzerinden Yakındaki cihazlar erişimine izin verin ve yeniden deneyin. Kaydedilmiş notlarınız çevrimdışı kullanılabilir.	=
+values-uk	app_name	MoeMemos	=
+values-uk	memos	Memos	Нотатки
+values-uk	new_memo	Нова Нотатка	=
+values-uk	memo	Нотатка	=
+values-uk	about	Про Moe Memos	=
+values-uk	input_login_information	Будь ласка, введіть реєстраційнідані вашого \n[✍️memos](https://github.com/usememos/memos) сервера.	=
+values-uk	memos_supported_versions	Moe Memos підтримує виключно Memos %1$s та Memos %2$s–%3$s.	=
+values-uk	unsupported_memos_version_title	Непідтримувана версія Memos	=
+values-uk	memos_login_version_higher_warning	Ваша версія Memos вища за підтримувані версії Moe Memos. Можливі проблеми сусності. Перед продовженням перевірте сайт Moe Memos.	=
+values-uk	memos_sync_version_higher_warning	Ваша версія Memos вища за підтримувані версії Moe Memos. Примусова синхронізація може пошкодити несинхронізовані дані. Перед продовженням перевірте сайт Moe Memos.	=
+values-uk	add_memos_account	Додати акаунт Memos	=
+values-uk	memos_account_description	Підключіться до сервера Memos для синхронізації даних.	=
+values-uk	app_lock_summary	Вимагати відбиток пальця, розпізнавання особи або пароль пристрою при відкриванні Moe Memos.	=
+values-uk	app_lock_prompt_title	Розблокувати Moe Memos	=
+values-uk	local_network_access_denied	Дозволити доступ до пристроїв поблизу в налаштуваннях, щоб підключитися до серверу Memos в локальній мережі, і повторити спробу. Збережені нотатки лишаються доступними без інтернету.	=
+values-vi	app_name	MoeMemos	=
+values-vi	memos	Ghi nhớ	=
+values-vi	new_memo	Ghi nhớ mới	=
+values-vi	memo	Ghi nhớ	=
+values-vi	about	Giới thiệu về Moe Memos	=
+values-vi	remove_client_certificate_message	Moe Memos sẽ không dùng chứng chỉ máy khách đã chọn nữa.	=
+values-vi	input_login_information	Vui lòng nhập thông tin đăng nhập của máy chủ\n[✍️memos](https://github.com/usememos/memos) của bạn.	=
+values-vi	memos_supported_versions	Moe Memos chỉ hỗ trợ Memos %1$s và Memos %2$s đến %3$s.	=
+values-vi	unsupported_memos_version_title	Phiên bản Memos không được hỗ trợ	=
+values-vi	memos_login_version_higher_warning	Phiên bản Memos của bạn cao hơn các phiên bản mà Moe Memos hỗ trợ. Có thể xảy ra vấn đề tương thích. Hãy xem trang web của Moe Memos trước khi tiếp tục.	=
+values-vi	memos_sync_version_higher_warning	Phiên bản Memos của bạn cao hơn các phiên bản mà Moe Memos hỗ trợ. Buộc đồng bộ có thể làm hỏng dữ liệu chưa đồng bộ. Hãy xem trang web của Moe Memos trước khi tiếp tục.	=
+values-vi	add_memos_account	Thêm tài khoản Memos	=
+values-vi	memos_account_description	Kết nối với máy chủ Memos để đồng bộ dữ liệu.	=
+values-vi	local_backup_description	Xuất ghi nhớ và tệp đính kèm cục bộ của bạn để sao lưu. Khôi phục bản xuất cục bộ của Moe Memos, kể cả các bản xuất cũ, vào tài khoản cục bộ trên thiết bị này.	=
+values-vi	app_lock_summary	Yêu cầu vân tay, mở khóa bằng khuôn mặt hoặc mật khẩu thiết bị khi mở Moe Memos.	=
+values-vi	app_lock_prompt_title	Mở khóa Moe Memos	=
+values-vi	local_network_access_denied	Hãy cho phép quyền truy cập Thiết bị ở gần trong Cài đặt để kết nối với máy chủ Memos của bạn trên mạng cục bộ, rồi thử lại. Các ghi nhớ đã lưu vẫn dùng được khi ngoại tuyến.	=
+values-zh-rCN	app_name	MoeMemos	=
+values-zh-rCN	memos	灵感	笔记
+values-zh-rCN	new_memo	新 MEMO	新笔记
+values-zh-rCN	memo	灵感	笔记
+values-zh-rCN	about	关于 Moe Memos	=
+values-zh-rCN	input_login_information	请输入您的 [✍️memos](https://github.com/usememos/memos) 服务器的登录信息。	=
+values-zh-rCN	delete_this_memo	确认删除这条 MEMO 吗？	确认删除这条笔记吗？
+values-zh-rCN	memos_supported_versions	Moe Memos 仅支持 Memos %1$s 和 Memos %2$s 至 %3$s。	=
+values-zh-rCN	unsupported_memos_version_title	不受支持的 Memos 版本	=
+values-zh-rCN	memos_login_version_higher_warning	你的 Memos 版本高于 Moe Memos 支持的版本，可能存在兼容性问题。继续之前请先查看 Moe Memos 网站确认是否支持该版本。	=
+values-zh-rCN	memos_sync_version_higher_warning	你的 Memos 版本高于 Moe Memos 支持的版本，强制同步可能会损坏未同步的数据。继续之前请先查看 Moe Memos 网站确认是否支持该版本。	=
+values-zh-rCN	add_memos_account	添加 Memos 账户	=
+values-zh-rCN	local_account_description	仅在此设备上保存 MEMO。	仅在此设备上保存笔记。
+values-zh-rCN	memos_account_description	连接到 Memos 服务器以同步数据。	=
+values-zh-rCN	memo_sync_pending	MEMO 未同步	笔记未同步
+values-zh-rCN	local_backup_description	将本地 MEMO 和附件导出为备份。可将 Moe Memos 的本地导出文件（包括旧版导出文件）恢复到此设备的本地账户。	将本地笔记和附件导出为备份。可将 Moe Memos 的本地导出文件（包括旧版导出文件）恢复到此设备的本地账户。
+values-zh-rCN	local_import_preview	此备份包含 %1$d 条 MEMO 和 %2$d 个附件。	此备份包含 %1$d 条笔记和 %2$d 个附件。
+values-zh-rCN	local_import_additive	已有的本地 MEMO 将保留。从此备份恢复过的 MEMO 将跳过。数据不会上传到服务器。	已有的本地笔记将保留。从此备份恢复过的笔记将跳过。数据不会上传到服务器。
+values-zh-rCN	local_import_existing	此设备已存在 %1$d 条 MEMO，将跳过恢复。	此设备已存在 %1$d 条笔记，将跳过恢复。
+values-zh-rCN	local_import_legacy	这是旧版导出文件。日期将按此设备的时区推算，附件将按文件名匹配。旧版未保存置顶、归档、可见性和附件原始名称；恢复的 MEMO 将设为私有、未置顶、未归档。首次导入可能与设备上已有的 MEMO 重复。	这是旧版导出文件。日期将按此设备的时区推算，附件将按文件名匹配。旧版未保存置顶、归档、可见性和附件原始名称；恢复的笔记将设为私有、未置顶、未归档。首次导入可能与设备上已有的笔记重复。
+values-zh-rCN	local_import_result	已恢复 %1$d 条 MEMO 和 %2$d 个附件。已跳过 %3$d 条已有 MEMO 和 %4$d 个属于已有数据的附件。	已恢复 %1$d 条笔记和 %2$d 个附件。已跳过 %3$d 条已有笔记和 %4$d 个属于已有数据的附件。
+values-zh-rCN	memos_widget_title	MEMO	笔记
+values-zh-rCN	memory_widget_description	显示时间线中的一条随机 MEMO。	显示时间线中的一条随机笔记。
+values-zh-rCN	no_memos	未找到 MEMO	未找到笔记
+values-zh-rCN	memo_not_found	未找到 MEMO	未找到笔记
+values-zh-rCN	app_lock_summary	打开 Moe Memos 时需要指纹、人脸或设备密码验证。	=
+values-zh-rCN	app_lock_prompt_title	解锁 Moe Memos	=
+values-zh-rCN	app_lock_authentication_required	需要验证后才能查看你的 MEMO。	需要验证后才能查看你的笔记。
+values-zh-rCN	local_network_access_denied	请在设置中允许访问附近的设备，然后重试连接本地网络上的 Memos 服务器。已保存的笔记仍可离线使用。	=
+values-zh-rCN	remove_client_certificate_message	Moe Memos 将不再使用已选择的客户端证书。	=
+values-zh-rCN	search_include_archived_summary	搜索结果也显示匹配的归档 MEMO	搜索结果也显示匹配的归档笔记
+values-zh-rCN	transfer_local_memos_message	将所有本地 MEMO 及其附件复制到此账户，并在下次同步时上传。本地 MEMO 会保留，已传输过的 MEMO 将跳过，因此中断后可再次执行。	将所有本地笔记及其附件复制到此账户，并在下次同步时上传。本地笔记会保留，已传输过的笔记将跳过，因此中断后可再次执行。
+values-zh-rCN	transfer_local_memos_success	已复制 %1$d 条 MEMO 到 %2$s	已复制 %1$d 条笔记到 %2$s
+values-zh-rCN	transfer_local_memos_failed	传输本地 MEMO 失败	传输本地笔记失败
+values-zh-rCN	transfer_local_memos_empty	没有需要传输的新本地 MEMO	没有需要传输的新本地笔记
+values-zh-rCN	sync_memo_failed	同步 MEMO 失败	同步笔记失败
+values-zh-rTW	app_name	MoeMemos	=
+values-zh-rTW	memos	靈感	筆記
+values-zh-rTW	new_memo	新 MEMO	新筆記
+values-zh-rTW	memo	靈感	筆記
+values-zh-rTW	about	關於 Moe Memos	=
+values-zh-rTW	input_login_information	請輸入您的 [✍️memos](https://github.com/usememos/memos) 伺服器的登入資訊。	=
+values-zh-rTW	delete_this_memo	確認刪除這條 MEMO 嗎？	確認刪除這條筆記嗎？
+values-zh-rTW	memos_supported_versions	Moe Memos 僅支援 Memos %1$s 和 Memos %2$s 至 %3$s。	=
+values-zh-rTW	unsupported_memos_version_title	不受支援的 Memos 版本	=
+values-zh-rTW	memos_login_version_higher_warning	你的 Memos 版本高於 Moe Memos 支援的版本，可能會有相容性問題。繼續之前請先到 Moe Memos 網站確認是否支援該版本。	=
+values-zh-rTW	memos_sync_version_higher_warning	你的 Memos 版本高於 Moe Memos 支援的版本，強制同步可能會損壞未同步資料。繼續之前請先到 Moe Memos 網站確認是否支援該版本。	=
+values-zh-rTW	add_memos_account	新增 Memos 帳戶	=
+values-zh-rTW	local_account_description	僅在此裝置上儲存 MEMO。	僅在此裝置上儲存筆記。
+values-zh-rTW	memos_account_description	連線到 Memos 伺服器以同步資料。	=
+values-zh-rTW	memo_sync_pending	MEMO 尚未同步	筆記尚未同步
+values-zh-rTW	local_backup_description	將本地 MEMO 和附件匯出為備份。可將 Moe Memos 的本地匯出檔案（包括舊版匯出檔案）還原到此裝置的本地帳戶。	將本地筆記和附件匯出為備份。可將 Moe Memos 的本地匯出檔案（包括舊版匯出檔案）還原到此裝置的本地帳戶。
+values-zh-rTW	local_import_preview	此備份包含 %1$d 則 MEMO 和 %2$d 個附件。	此備份包含 %1$d 則筆記和 %2$d 個附件。
+values-zh-rTW	local_import_additive	現有的本地 MEMO 將保留。從此備份還原過的 MEMO 將略過。資料不會上傳到伺服器。	現有的本地筆記將保留。從此備份還原過的筆記將略過。資料不會上傳到伺服器。
+values-zh-rTW	local_import_existing	此裝置已存在 %1$d 則 MEMO，將略過還原。	此裝置已存在 %1$d 則筆記，將略過還原。
+values-zh-rTW	local_import_legacy	這是舊版匯出檔案。日期將依此裝置的時區推算，附件將依檔名配對。舊版未儲存置頂、封存、可見性和附件原始名稱；還原的 MEMO 將設為私人、未置頂、未封存。首次匯入可能與裝置上現有的 MEMO 重複。	這是舊版匯出檔案。日期將依此裝置的時區推算，附件將依檔名配對。舊版未儲存置頂、封存、可見性和附件原始名稱；還原的筆記將設為私人、未置頂、未封存。首次匯入可能與裝置上現有的筆記重複。
+values-zh-rTW	local_import_result	已還原 %1$d 則 MEMO 和 %2$d 個附件。已略過 %3$d 則現有 MEMO 和 %4$d 個屬於現有資料的附件。	已還原 %1$d 則筆記和 %2$d 個附件。已略過 %3$d 則現有筆記和 %4$d 個屬於現有資料的附件。
+values-zh-rTW	memos_widget_title	MEMO	筆記
+values-zh-rTW	memory_widget_description	顯示時間軸中的一則隨機 MEMO。	顯示時間軸中的一則隨機筆記。
+values-zh-rTW	no_memos	找不到 MEMO	找不到筆記
+values-zh-rTW	memo_not_found	找不到 MEMO	找不到筆記
+values-zh-rTW	app_lock_summary	開啟 Moe Memos 時需要指紋、人臉或裝置密碼驗證。	=
+values-zh-rTW	app_lock_prompt_title	解鎖 Moe Memos	=
+values-zh-rTW	app_lock_authentication_required	需要驗證後才能查看你的 MEMO。	需要驗證後才能查看你的筆記。
+values-zh-rTW	local_network_access_denied	請在設定中允許存取附近的裝置，然後重試連線至區域網路上的 Memos 伺服器。已儲存的筆記仍可離線使用。	=
+values	app_name	MoeMemos	=
+values	memos	Memos	Notes
+values	new_memo	New Memo	New Note
+values	memo	Memo	Note
+values	about	About Moe Memos	=
+values	remove_client_certificate_message	Moe Memos will no longer use the selected client certificate.	=
+values	input_login_information	Please input the login information of your \n[✍️memos](https://github.com/usememos/memos) server.	=
+values	delete_this_memo	Delete this memo?	Delete this note?
+values	memos_supported_versions	Moe Memos only supports Memos %1$s and Memos %2$s to %3$s.	=
+values	unsupported_memos_version_title	Unsupported Memos Version	=
+values	memos_login_version_higher_warning	Your Memos version is higher than the versions supported by Moe Memos. Compatibility issues may happen. Check the Moe Memos website before continuing.	=
+values	memos_sync_version_higher_warning	Your Memos version is higher than the versions supported by Moe Memos. Force sync may corrupt unsynced data. Check the Moe Memos website before continuing.	=
+values	add_memos_account	Add Memos Account	=
+values	local_account_description	Store memos only on this device.	Store notes only on this device.
+values	memos_account_description	Connect to a Memos server to sync data.	=
+values	memo_sync_pending	Memo not synced	Note not synced
+values	search_include_archived_summary	Search results also show matching archived memos	Search results also show matching archived notes
+values	local_backup_description	Export your local memos and attachments as a backup. Restore a Moe Memos local export, including older exports, into this device’s local account.	Export your local notes and attachments as a backup. Restore a Moe Memos local export, including older exports, into this device’s local account.
+values	local_import_preview	Memos: %1$d\nAttachments: %2$d	Notes: %1$d\nAttachments: %2$d
+values	local_import_existing	Existing memos to skip: %1$d	Existing notes to skip: %1$d
+values	local_import_result	Restored\nMemos: %1$d\nAttachments: %2$d\n\nSkipped (existing data)\nMemos: %3$d\nAttachments: %4$d	Restored\nNotes: %1$d\nAttachments: %2$d\n\nSkipped (existing data)\nNotes: %3$d\nAttachments: %4$d
+values	transfer_local_memos_message	Copy all local memos and their attachments to this account. They upload on its next sync. The local memos are kept. Memos already transferred to this account are skipped, so you can run it again if it was interrupted.	Copy all local notes and their attachments to this account. They upload on its next sync. The local notes are kept. Notes already transferred to this account are skipped, so you can run it again if it was interrupted.
+values	transfer_local_memos_success	%1$d memos copied to %2$s	%1$d notes copied to %2$s
+values	transfer_local_memos_failed	Failed to transfer local memos	Failed to transfer local notes
+values	transfer_local_memos_empty	No new local memos to transfer	No new local notes to transfer
+values	app_lock_summary	Require fingerprint, face unlock, or device password when opening Moe Memos.	=
+values	app_lock_prompt_title	Unlock Moe Memos	=
+values	app_lock_authentication_required	Authentication is required to view your memos.	Authentication is required to view your notes.
+values	memos_widget_title	Memos	Notes
+values	memory_widget_title	Memory	=
+values	memory_widget_description	Shows a random memo from your timeline.	Shows a random note from your timeline.
+values	no_memos	No memos found	No notes found
+values	memo_not_found	Memo not found	Note not found
+values	local_network_access_denied	Allow Nearby devices access in Settings to connect to your Memos server on the local network, then try again. Your saved memos remain available offline.	Allow Nearby devices access in Settings to connect to your Memos server on the local network, then try again. Your saved notes remain available offline.
+values	failed_to_load_memos	Could not load memos	Could not load notes
+values	select_memo	Select a memo to read	Select a note to read
+values	sync_memo_failed	Failed to sync memo	Failed to sync note
