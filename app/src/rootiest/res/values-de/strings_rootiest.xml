@@ -4,4 +4,12 @@
     <string name="wallpaper_colors_summary">Farben deines Hintergrundbilds statt Catppuccin verwenden</string>
     <string name="based_on_moe_memos">Basiert auf Moe Memos</string>
     <string name="source_code">Quellcode</string>
+    <string name="rootiest_id_signed_out">Nicht angemeldet</string>
+    <string name="rootiest_id_working">Anmeldung läuft…</string>
+    <string name="rootiest_id_signed_in">Angemeldet als %1$s</string>
+    <string name="use_rootiest_id">RootiestID verwenden</string>
+    <string name="rootiest_id_cancelled">Die RootiestID-Anmeldung wurde abgebrochen</string>
+    <string name="rootiest_id_expired">Diese RootiestID-Anmeldung ist abgelaufen. Bitte versuche es erneut.</string>
+    <string name="rootiest_id_no_browser">Für die Anmeldung mit RootiestID wird ein Webbrowser benötigt</string>
+    <string name="rootiest_id_failed">Anmeldung mit RootiestID fehlgeschlagen: %1$s</string>
 </resources>

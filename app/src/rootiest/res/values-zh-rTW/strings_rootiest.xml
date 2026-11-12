@@ -4,4 +4,12 @@
     <string name="wallpaper_colors_summary">使用桌布的顏色，而不是 Catppuccin</string>
     <string name="based_on_moe_memos">基於 Moe Memos</string>
     <string name="source_code">原始碼</string>
+    <string name="rootiest_id_signed_out">尚未登入</string>
+    <string name="rootiest_id_working">正在登入…</string>
+    <string name="rootiest_id_signed_in">已登入為 %1$s</string>
+    <string name="use_rootiest_id">使用 RootiestID</string>
+    <string name="rootiest_id_cancelled">已取消 RootiestID 登入</string>
+    <string name="rootiest_id_expired">此 RootiestID 登入已逾期，請再試一次。</string>
+    <string name="rootiest_id_no_browser">使用 RootiestID 登入需要網頁瀏覽器</string>
+    <string name="rootiest_id_failed">無法使用 RootiestID 登入：%1$s</string>
 </resources>

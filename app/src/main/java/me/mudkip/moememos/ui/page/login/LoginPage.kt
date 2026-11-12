@@ -338,6 +338,16 @@ fun LoginPage(
                     ),
                     keyboardActions = KeyboardActions(onGo = { login() })
                 )
+                BrandSignIn(
+                    host = host.text,
+                    snackbarState = snackbarState,
+                    onSignedIn = { token, name ->
+                        accessToken = TextFieldValue(token)
+                        if (accountLabel.text.isBlank()) accountLabel = TextFieldValue(name)
+                        login()
+                    },
+                    onTokenWithdrawn = { if (accessToken.text == it) accessToken = TextFieldValue() }
+                )
                 Column(
                     modifier = Modifier.padding(top = 16.dp)
                 ) {

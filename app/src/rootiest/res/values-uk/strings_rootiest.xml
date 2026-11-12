@@ -4,4 +4,12 @@
     <string name="wallpaper_colors_summary">Використовувати кольори шпалер замість Catppuccin</string>
     <string name="based_on_moe_memos">Створено на основі Moe Memos</string>
     <string name="source_code">Вихідний код</string>
+    <string name="rootiest_id_signed_out">Вхід не виконано</string>
+    <string name="rootiest_id_working">Виконується вхід…</string>
+    <string name="rootiest_id_signed_in">Вхід виконано як %1$s</string>
+    <string name="use_rootiest_id">Увійти через RootiestID</string>
+    <string name="rootiest_id_cancelled">Вхід через RootiestID скасовано</string>
+    <string name="rootiest_id_expired">Термін цього входу через RootiestID минув. Спробуйте ще раз.</string>
+    <string name="rootiest_id_no_browser">Для входу через RootiestID потрібен веббраузер</string>
+    <string name="rootiest_id_failed">Не вдалося увійти через RootiestID: %1$s</string>
 </resources>

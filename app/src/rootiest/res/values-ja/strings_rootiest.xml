@@ -4,4 +4,12 @@
     <string name="wallpaper_colors_summary">Catppuccin の代わりに壁紙の色を使用します</string>
     <string name="based_on_moe_memos">Moe Memos をベースにしています</string>
     <string name="source_code">ソースコード</string>
+    <string name="rootiest_id_signed_out">サインインしていません</string>
+    <string name="rootiest_id_working">サインイン中…</string>
+    <string name="rootiest_id_signed_in">%1$s としてサインイン済み</string>
+    <string name="use_rootiest_id">RootiestID を使用</string>
+    <string name="rootiest_id_cancelled">RootiestID のサインインがキャンセルされました</string>
+    <string name="rootiest_id_expired">RootiestID のサインインの有効期限が切れました。もう一度お試しください。</string>
+    <string name="rootiest_id_no_browser">RootiestID でサインインするには Web ブラウザが必要です</string>
+    <string name="rootiest_id_failed">RootiestID でサインインできませんでした: %1$s</string>
 </resources>

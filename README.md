@@ -23,6 +23,9 @@ What it changes from Moe Memos:
   - Settings > Preferences > *Wallpaper colors* switches to wallpaper colors on Android 12 and later.
 - **Sign-in and exports:**
   - The sign-in page starts with `https://notes.rootiest.com`.
+  - On a server that offers RootiestID sign-in, **Use RootiestID** signs in in the browser instead of pasting an access token:
+    - The app makes an access token for this device, valid for a year and listed in Memos' settings as "Rootiest Notes on <device>".
+    - Removing the account from the app revokes that token.
   - Local exports are named `RootiestNotes-Export-<time>.zip`. They keep Moe Memos' format, so either app restores them.
 - **About:** Settings > About links to Moe Memos, this source code, the [app's privacy policy](https://rootiest.com/privacy/notes-app), and a Rootiest support ticket for reporting problems.
 - **Releases:** they're published here for [Obtainium](https://obtainium.imranr.dev). Moe Memos' GitHub workflows and store listing were removed.
@@ -63,9 +66,10 @@ Where the Rootiest code lives:
   - the "note" wording, from `scripts/brand-wording.tsv`
   - the launcher shortcuts
   - the launcher icon, from [rootiest-icons](https://git.rootiest.dev/rootiest/rootiest-icons), expected next to this checkout
-- **Code hooks:** `Brand.kt`, `BrandColors.kt` and `AboutItems.kt` exist in both `app/src/rootiest/` and `app/src/upstream/`.
+- **Code hooks:** `Brand.kt`, `BrandColors.kt`, `AboutItems.kt`, `BrandSignIn.kt` and `BrandAccountHooks.kt` exist in both `app/src/rootiest/` and `app/src/upstream/`.
   - The rootiest copies hold the Rootiest values.
   - The upstream copies keep Moe Memos' values.
+- **RootiestID sign-in:** `app/src/rootiest/java/me/mudkip/moememos/rootiestid/`, with its tests in `app/src/testRootiest/`.
 
 `python3 scripts/brand.py --check` reports any generated file that's out of date.
 
@@ -82,7 +86,7 @@ Where the Rootiest code lives:
    - If upstream added or reworded a string that mentions a memo, the script stops and names it.
    - Add or update that string's row in `scripts/brand-wording.tsv`, then run the script again.
 3. Review `git diff app/src/rootiest`.
-4. Check that the hooks still match upstream's code: `Theme.kt`, the widgets, `SettingsPage.kt`, `LoginPage.kt` and `AccountPage.kt`.
+4. Check that the hooks still match upstream's code: `Theme.kt`, the widgets, `SettingsPage.kt`, `LoginPage.kt`, `AccountPage.kt` and `AccountService.kt`.
 5. Reset `rootiestRevision` in `app/rootiest.gradle` to 1.
 6. Build both flavors and run the tests, then open a pull request.
 
