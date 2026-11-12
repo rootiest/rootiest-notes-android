@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
-# release.sh [--dry-run]: build the signed Rootiest Notes release APK and publish it as the Gitea release v<version>, and
-# leave the app bundle for Google Play in build/play/.
+# release.sh [--dry-run]: build the signed Rootiest Notes release APK and publish it as the Gitea release v<version>, then
+# release the app bundle on Google Play's internal testing track when this machine has the Play key; without it the bundle
+# waits in build/play/ for Play Console.
 # <version> is upstream's versionName (app/build.gradle) plus "-r<rootiestRevision>" (app/rootiest.gradle), e.g. v2.1.0-r1.
 # Run on the machine that holds the release key (README, "Releases"), from a clean main that matches origin/main, after
 # bumping rootiestRevision (or rebasing onto a new upstream release) through a PR. --dry-run builds and checks
@@ -54,7 +55,7 @@ got=$(keytool -printcert -jarfile "$aab" 2>/dev/null | sed -n 's/^[[:space:]]*SH
 out=$(mktemp -d)
 # Obtainium finds the APK with the filter ^rootiest-notes-[0-9]
 cp "$apk" "$out/rootiest-notes-$ver.apk"
-# the bundle for Google Play: uploaded by hand in Play Console, so it stays out of the Gitea release
+# the bundle for Google Play: released on Play below, or uploaded by hand in Play Console; it stays out of the Gitea release
 play=build/play
 rm -rf "$play"
 mkdir -p "$play"
@@ -69,12 +70,30 @@ last=$(git describe --tags --abbrev=0 --match 'v*-r*' 2>/dev/null || true)
     sed -n "s/^Merge pull request '\(.*\)' (#\([0-9]*\)).*/- \1 (#\2)/p"
 } > "$out/notes.md"
 
+# Play's release notes: the pull requests only, without the commit type, the PR number or the version bump
+grep '^- ' "$out/notes.md" | sed -E -e '/^- chore: version /d' -e 's/^- [a-z]+(\([^)]*\))?!?: /- /' -e 's/ \(#[0-9]+\)$//' |
+  awk '{ $2 = toupper(substr($2, 1, 1)) substr($2, 2); print }' > "$out/play-notes.txt" || true
+# the service account key for the Play publishing API (README, "Releases")
+play_key=${PLAY_KEY:-$HOME/.local/share/android/play-publisher.json}
+
 echo "release: $tag, $(grep -c '^- ' "$out/notes.md" || true) pull requests, $(du -h "$out/rootiest-notes-$ver.apk" | cut -f1) APK signed with the release key"
 if [ $dry = 1 ]; then
   cat "$out/notes.md"
+  if [ -f "$play_key" ]; then
+    echo "release: Play release notes:"
+    cat "$out/play-notes.txt"
+    scripts/play-upload.py --package dev.rootiest.notes --key "$play_key" --check
+  fi
   echo "release: dry run, nothing published ($out)"
   exit 0
 fi
 tea releases create --repo "$REPO" --tag "$tag" --target "$(git rev-parse HEAD)" --title "$tag" \
   --note-file "$out/notes.md" --asset "$out/rootiest-notes-$ver.apk"
 echo "release: published https://git.rootiest.dev/$REPO/releases/tag/$tag"
+play_upload=(scripts/play-upload.py --package dev.rootiest.notes --key "$play_key" --notes "$out/play-notes.txt"
+  "$play/rootiest-notes-$ver.aab")
+if [ -f "$play_key" ]; then
+  "${play_upload[@]}" || die "the Gitea release is out, but not the Play one; retry with: ${play_upload[*]}"
+else
+  echo "release: no Play key at $play_key: upload the bundle in $play/ in Play Console"
+fi

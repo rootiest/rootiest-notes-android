@@ -99,7 +99,19 @@ To release:
 2. On `main`, run `scripts/release.sh --dry-run`, then `scripts/release.sh`.
 
 It publishes `rootiest-notes-<version>.apk` as the Gitea release `v<version>`, with the pull requests merged since the
-last release as its notes. The Google Play bundle is left in `build/play/`.
+last release as its notes, and leaves the Google Play bundle in `build/play/`. Then it releases that bundle on Google Play's
+internal testing track with `scripts/play-upload.py`, with the same pull requests as release notes (without their type,
+number or the version bump, and cut to Play's 500 characters). `--dry-run` signs in to Play and lists the tracks instead. If
+the upload fails, the Gitea release is already out, and `release.sh` prints the command to retry it.
+
+Google Play:
+
+- **Signing:** Play signs with the release key itself (Play App Signing set to the existing key, uploaded with Google's PEPK
+  tool), so Play and Gitea builds update each other.
+- **Uploading:** `play-upload.py` signs in as the service account `rootiest-apps-publish@rootiest-apps.iam.gserviceaccount.com`,
+  which Play Console's Users and permissions lets release the app. Its JSON key is at
+  `~/.local/share/android/play-publisher.json` (or `$PLAY_KEY`), on the same machine as the release key. Without it, upload
+  the bundle in Play Console by hand. The script needs only Python's standard library and `openssl`.
 
 ## License
 
