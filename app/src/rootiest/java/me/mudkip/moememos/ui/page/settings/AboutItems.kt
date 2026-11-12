@@ -22,7 +22,7 @@ import me.mudkip.moememos.ext.string
 
 private const val UPSTREAM = "https://memos.moe"
 private const val SOURCE = "https://git.rootiest.dev/rootiest/rootiest-notes-android"
-private const val PRIVACY = "https://rootiest.com/privacy/"
+private const val PRIVACY = "https://rootiest.com/privacy/notes-app"
 private const val ACKNOWLEDGEMENTS = "https://memos.moe/android-acknowledgements"
 private const val SUPPORT = "https://support.rootiest.dev/new"
 

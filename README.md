@@ -24,7 +24,7 @@ What it changes from Moe Memos:
 - **Sign-in and exports:**
   - The sign-in page starts with `https://notes.rootiest.com`.
   - Local exports are named `RootiestNotes-Export-<time>.zip`. They keep Moe Memos' format, so either app restores them.
-- **About:** Settings > About links to Moe Memos, this source code, the Rootiest privacy notices, and a Rootiest support ticket for reporting problems.
+- **About:** Settings > About links to Moe Memos, this source code, the [app's privacy policy](https://rootiest.com/privacy/notes-app), and a Rootiest support ticket for reporting problems.
 - **Releases:** they're published here for [Obtainium](https://obtainium.imranr.dev). Moe Memos' GitHub workflows and store listing were removed.
 
 The git history has every change, with dates. All of them are in the `rootiest` build flavor (below), so Moe Memos'
