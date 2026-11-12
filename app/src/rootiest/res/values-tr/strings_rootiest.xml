@@ -4,4 +4,12 @@
     <string name="wallpaper_colors_summary">Catppuccin yerine duvar kağıdınızın renklerini kullanın</string>
     <string name="based_on_moe_memos">Moe Memos tabanlıdır</string>
     <string name="source_code">Kaynak kodu</string>
+    <string name="rootiest_id_signed_out">Oturum açılmadı</string>
+    <string name="rootiest_id_working">Oturum açılıyor…</string>
+    <string name="rootiest_id_signed_in">%1$s olarak oturum açıldı</string>
+    <string name="use_rootiest_id">RootiestID kullan</string>
+    <string name="rootiest_id_cancelled">RootiestID ile oturum açma iptal edildi</string>
+    <string name="rootiest_id_expired">Bu RootiestID oturum açma işleminin süresi doldu. Lütfen tekrar deneyin.</string>
+    <string name="rootiest_id_no_browser">RootiestID ile oturum açmak için bir web tarayıcısı gerekir</string>
+    <string name="rootiest_id_failed">RootiestID ile oturum açılamadı: %1$s</string>
 </resources>

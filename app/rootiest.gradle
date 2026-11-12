@@ -51,3 +51,8 @@ android {
         }
     }
 }
+
+dependencies {
+    // RootiestID sign-in opens in a browser tab
+    rootiestImplementation 'androidx.browser:browser:1.10.0'
+}

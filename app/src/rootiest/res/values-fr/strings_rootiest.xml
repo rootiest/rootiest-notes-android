@@ -4,4 +4,12 @@
     <string name="wallpaper_colors_summary">Utiliser les couleurs de votre fond d’écran au lieu de Catppuccin</string>
     <string name="based_on_moe_memos">Basé sur Moe Memos</string>
     <string name="source_code">Code source</string>
+    <string name="rootiest_id_signed_out">Non connecté</string>
+    <string name="rootiest_id_working">Connexion…</string>
+    <string name="rootiest_id_signed_in">Connecté en tant que %1$s</string>
+    <string name="use_rootiest_id">Utiliser RootiestID</string>
+    <string name="rootiest_id_cancelled">La connexion RootiestID a été annulée</string>
+    <string name="rootiest_id_expired">Cette connexion RootiestID a expiré. Veuillez réessayer.</string>
+    <string name="rootiest_id_no_browser">La connexion avec RootiestID nécessite un navigateur web</string>
+    <string name="rootiest_id_failed">Impossible de se connecter avec RootiestID : %1$s</string>
 </resources>

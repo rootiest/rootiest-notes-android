@@ -3,11 +3,29 @@
 
      The launcher shows the short "Notes" (the home screen's title, in the app's language) because "Rootiest Notes" is
      cut off under the icon. The app keeps its full name everywhere else (Settings > Apps, the app switcher, Obtainium),
-     as Rootiest Status does. -->
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+     as Rootiest Status does.
+
+     RootiestID sign-in (2026-11-12): RootiestID sends the browser back to dev.rootiest.notes:/oauth/callback, which
+     RootiestIdRedirectActivity hands to the login page. A custom scheme has no host, and without one Android ignores
+     the path, so the filter names only the scheme and the login page checks the rest of the address. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
     <application>
         <activity
             android:name="me.mudkip.moememos.MainActivity"
             android:label="@string/memos" />
+        <activity
+            android:name="me.mudkip.moememos.rootiestid.RootiestIdRedirectActivity"
+            android:exported="true"
+            android:theme="@android:style/Theme.NoDisplay">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data
+                    android:scheme="dev.rootiest.notes"
+                    tools:ignore="AppLinkUrlError" />
+            </intent-filter>
+        </activity>
     </application>
 </manifest>

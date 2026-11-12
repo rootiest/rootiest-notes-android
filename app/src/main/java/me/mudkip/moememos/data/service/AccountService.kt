@@ -235,6 +235,7 @@ class AccountService @Inject constructor(
             }
             updateCurrentAccount(currentAccount.first())
             purgeAccountData(accountKey)
+            brandOnAccountRemoved(context, okHttpClient, secureTokenStorage.getToken(accountKey))
             secureTokenStorage.removeToken(accountKey)
         }
     }
