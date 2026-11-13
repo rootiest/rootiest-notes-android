@@ -7,14 +7,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.outlined.Archive
-import androidx.compose.material.icons.outlined.Check
-import androidx.compose.material.icons.outlined.Edit
-import androidx.compose.material.icons.outlined.Home
-import androidx.compose.material.icons.outlined.Language
-import androidx.compose.material.icons.outlined.Lock
-import androidx.compose.material.icons.outlined.PersonAdd
-import androidx.compose.material.icons.outlined.Save
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
@@ -212,7 +204,7 @@ fun SettingsPage(
                             trailingIcon = {
                                 if (currentAccount?.accountKey() == account.accountKey()) {
                                     Icon(
-                                        Icons.Outlined.Check,
+                                        SettingIcons.selected,
                                         contentDescription = R.string.account_selected.string,
                                         modifier = Modifier.padding(start = 16.dp),
                                         tint = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -231,7 +223,7 @@ fun SettingsPage(
                             trailingIcon = {
                                 if (currentAccount?.accountKey() == account.accountKey()) {
                                     Icon(
-                                        Icons.Outlined.Check,
+                                        SettingIcons.selected,
                                         contentDescription = R.string.account_selected.string,
                                         modifier = Modifier.padding(start = 16.dp),
                                         tint = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -244,12 +236,12 @@ fun SettingsPage(
 
                     is Account.Local -> item {
                         SettingItem(
-                            icon = Icons.Outlined.Home,
+                            icon = SettingIcons.localAccount,
                             text = R.string.local_account.string,
                             trailingIcon = {
                                 if (currentAccount?.accountKey() == account.accountKey()) {
                                     Icon(
-                                        Icons.Outlined.Check,
+                                        SettingIcons.selected,
                                         contentDescription = R.string.account_selected.string,
                                         modifier = Modifier.padding(start = 16.dp),
                                         tint = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -263,7 +255,7 @@ fun SettingsPage(
             }
 
             item {
-                SettingItem(icon = Icons.Outlined.PersonAdd, text = R.string.add_account.string) {
+                SettingItem(icon = SettingIcons.addAccount, text = R.string.add_account.string) {
                     navController.navigate(RouteName.ADD_ACCOUNT)
                 }
             }
@@ -281,7 +273,7 @@ fun SettingsPage(
 
             item {
                 SettingItem(
-                    icon = Icons.Outlined.Language,
+                    icon = SettingIcons.language,
                     text = R.string.language.string,
                     trailingIcon = {
                         Text(
@@ -301,7 +293,7 @@ fun SettingsPage(
 
             item {
                 SettingItem(
-                    icon = Icons.Outlined.Edit,
+                    icon = SettingIcons.editGesture,
                     text = R.string.edit_gesture.string,
                     trailingIcon = {
                         Text(
@@ -316,7 +308,7 @@ fun SettingsPage(
 
             item {
                 SettingSwitchItem(
-                    icon = Icons.Outlined.Save,
+                    icon = SettingIcons.autosave,
                     text = R.string.autosave.string,
                     subtitle = R.string.autosave_summary.string,
                     checked = autosaveEnabled,
@@ -326,7 +318,7 @@ fun SettingsPage(
 
             item {
                 SettingSwitchItem(
-                    icon = Icons.Outlined.Archive,
+                    icon = SettingIcons.archived,
                     text = R.string.search_include_archived.string,
                     subtitle = R.string.search_include_archived_summary.string,
                     checked = searchIncludesArchived,
@@ -348,7 +340,7 @@ fun SettingsPage(
             item {
                 val appLockToggleEnabled = appLockSupported || settings.appLockEnabled
                 SettingSwitchItem(
-                    icon = Icons.Outlined.Lock,
+                    icon = SettingIcons.appLock,
                     text = R.string.app_lock.string,
                     subtitle = if (appLockSupported) {
                         R.string.app_lock_summary.string
@@ -362,7 +354,7 @@ fun SettingsPage(
             }
             item {
                 SettingItem(
-                    icon = Icons.Outlined.Lock,
+                    icon = SettingIcons.clientCertificate,
                     text = R.string.client_certificate.string,
                     subtitle = if (hasClientCertificate) {
                         R.string.client_certificate_selected.string
@@ -377,7 +369,7 @@ fun SettingsPage(
             if (hasClientCertificate) {
                 item {
                     SettingItem(
-                        icon = Icons.Outlined.Lock,
+                        icon = SettingIcons.removeClientCertificate,
                         text = R.string.remove_client_certificate.string,
                         subtitle = R.string.remove_client_certificate_message.string
                     ) {

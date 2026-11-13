@@ -5,7 +5,7 @@
     <string name="memos">Notes</string>
     <string name="new_memo">New Note</string>
     <string name="memo">Note</string>
-    <string name="about">About Rootiest Notes</string>
+    <string name="about">About</string>
     <string name="moe_memos" translatable="false">Rootiest Notes</string>
     <string name="remove_client_certificate_message">Rootiest Notes will no longer use the selected client certificate.</string>
     <string name="delete_this_memo">Delete this note?</string>

@@ -3,7 +3,7 @@ values-de	app_name	MoeMemos	=
 values-de	memos	Memos	Notizen
 values-de	new_memo	Neues Memo	Neue Notiz
 values-de	memo	Memo	Notiz
-values-de	about	Über Moe Memos	=
+values-de	about	Über Moe Memos	Info
 values-de	remove_client_certificate_message	Moe Memos wird das ausgewählte Clientzertifikat nicht mehr verwenden.	=
 values-de	input_login_information	Bitte gib die Anmeldeinformationen von deinem \n[✍️memos](https://github.com/usememos/memos)-Server ein.	=
 values-de	delete_this_memo	Dieses Memo löschen?	Diese Notiz löschen?
@@ -29,7 +29,7 @@ values-fr	app_name	MoeMemos	=
 values-fr	memos	Memos	Notes
 values-fr	new_memo	Nouveau Memo	Nouvelle note
 values-fr	memo	Memo	Note
-values-fr	about	À propos de Moe Memos	=
+values-fr	about	À propos de Moe Memos	À propos
 values-fr	input_login_information	Veuillez saisir les informations de connexion de votre serveur \n[✍️memos](https://github.com/usememos/memos).	=
 values-fr	delete_this_memo	Supprimer ce memo ?	Supprimer cette note ?
 values-fr	memos_supported_versions	Moe Memos prend uniquement en charge Memos %1$s et Memos %2$s à %3$s.	=
@@ -52,7 +52,7 @@ values-it	app_name	MoeMemos	=
 values-it	memos	Memos	Note
 values-it	new_memo	Nuovo Memo	Nuova nota
 values-it	memo	Memo	Nota
-values-it	about	Info su Moe Memos	=
+values-it	about	Info su Moe Memos	Informazioni
 values-it	input_login_information	Inserisci le informazioni di accesso del tuo \n[✍️memos](https://github.com/usememos/memos) server.	=
 values-it	delete_this_memo	Elimina questo memo?	Elimina questa nota?
 values-it	memos_supported_versions	Moe Memos supporta solo Memos %1$s e Memos %2$s a %3$s.	=
@@ -78,7 +78,7 @@ values-ja	app_name	MoeMemos	=
 values-ja	memos	メモ	=
 values-ja	new_memo	新しいメモ	=
 values-ja	memo	メモ	=
-values-ja	about	Moe Memos について	=
+values-ja	about	Moe Memos について	アプリについて
 values-ja	input_login_information	[✍️memos](https://github.com/usememos/memos) サーバーのログイン情報を入力してください。	=
 values-ja	memos_supported_versions	Moe Memos がサポートする Memos は %1$s と %2$s〜%3$s のみです。	=
 values-ja	unsupported_memos_version_title	サポート対象外のMemosバージョン	=
@@ -93,7 +93,7 @@ values-pt-rBR	app_name	MoeMemos	=
 values-pt-rBR	memos	Memos	Notas
 values-pt-rBR	new_memo	Novo Memo	Nova nota
 values-pt-rBR	memo	Memo	Nota
-values-pt-rBR	about	Sobre o Moe Memos	=
+values-pt-rBR	about	Sobre o Moe Memos	Sobre
 values-pt-rBR	input_login_information	Por favor, insira as informações de login do seu servidor \n[✍️memos](https://github.com/usememos/memos).	=
 values-pt-rBR	delete_this_memo	Excluir este Memo?	Excluir esta nota?
 values-pt-rBR	memos_supported_versions	O Moe Memos suporta apenas as versões %1$s e %2$s a %3$s do Memos.	=
@@ -117,7 +117,7 @@ values-ru	app_name	MoeMemos	=
 values-ru	memos	Memos	Заметки
 values-ru	new_memo	Новая Заметка	=
 values-ru	memo	Заметка	=
-values-ru	about	О Moe Memos	=
+values-ru	about	О Moe Memos	О приложении
 values-ru	input_login_information	Пожалуйста, введите регистрационные данные вашего \n[✍️memos](https://github.com/usememos/memos) сервера.	=
 values-ru	memos_supported_versions	Moe Memos поддерживает только Memos %1$s и Memos %2$s–%3$s.	=
 values-ru	unsupported_memos_version_title	Неподдерживаемая версия Memos	=
@@ -133,7 +133,7 @@ values-tr	app_name	MoeMemos	=
 values-tr	memos	Notlar	=
 values-tr	new_memo	Yeni Not	=
 values-tr	memo	Not	=
-values-tr	about	Moe Memos Hakkında	=
+values-tr	about	Moe Memos Hakkında	Hakkında
 values-tr	input_login_information	Lütfen \n[✍️notlarınızın](https://github.com/usememos/memos) sunucusunun giriş bilgilerini girin.	=
 values-tr	memos_supported_versions	Moe Memos yalnızca Memos %1$s ve Memos %2$s-%3$s sürümlerini destekler.	=
 values-tr	unsupported_memos_version_title	Desteklenmeyen Memos sürümü	=
@@ -149,7 +149,7 @@ values-uk	app_name	MoeMemos	=
 values-uk	memos	Memos	Нотатки
 values-uk	new_memo	Нова Нотатка	=
 values-uk	memo	Нотатка	=
-values-uk	about	Про Moe Memos	=
+values-uk	about	Про Moe Memos	Про застосунок
 values-uk	input_login_information	Будь ласка, введіть реєстраційнідані вашого \n[✍️memos](https://github.com/usememos/memos) сервера.	=
 values-uk	memos_supported_versions	Moe Memos підтримує виключно Memos %1$s та Memos %2$s–%3$s.	=
 values-uk	unsupported_memos_version_title	Непідтримувана версія Memos	=
@@ -164,7 +164,7 @@ values-vi	app_name	MoeMemos	=
 values-vi	memos	Ghi nhớ	=
 values-vi	new_memo	Ghi nhớ mới	=
 values-vi	memo	Ghi nhớ	=
-values-vi	about	Giới thiệu về Moe Memos	=
+values-vi	about	Giới thiệu về Moe Memos	Giới thiệu
 values-vi	remove_client_certificate_message	Moe Memos sẽ không dùng chứng chỉ máy khách đã chọn nữa.	=
 values-vi	input_login_information	Vui lòng nhập thông tin đăng nhập của máy chủ\n[✍️memos](https://github.com/usememos/memos) của bạn.	=
 values-vi	memos_supported_versions	Moe Memos chỉ hỗ trợ Memos %1$s và Memos %2$s đến %3$s.	=
@@ -181,7 +181,7 @@ values-zh-rCN	app_name	MoeMemos	=
 values-zh-rCN	memos	灵感	笔记
 values-zh-rCN	new_memo	新 MEMO	新笔记
 values-zh-rCN	memo	灵感	笔记
-values-zh-rCN	about	关于 Moe Memos	=
+values-zh-rCN	about	关于 Moe Memos	关于
 values-zh-rCN	input_login_information	请输入您的 [✍️memos](https://github.com/usememos/memos) 服务器的登录信息。	=
 values-zh-rCN	delete_this_memo	确认删除这条 MEMO 吗？	确认删除这条笔记吗？
 values-zh-rCN	memos_supported_versions	Moe Memos 仅支持 Memos %1$s 和 Memos %2$s 至 %3$s。	=
@@ -217,7 +217,7 @@ values-zh-rTW	app_name	MoeMemos	=
 values-zh-rTW	memos	靈感	筆記
 values-zh-rTW	new_memo	新 MEMO	新筆記
 values-zh-rTW	memo	靈感	筆記
-values-zh-rTW	about	關於 Moe Memos	=
+values-zh-rTW	about	關於 Moe Memos	關於
 values-zh-rTW	input_login_information	請輸入您的 [✍️memos](https://github.com/usememos/memos) 伺服器的登入資訊。	=
 values-zh-rTW	delete_this_memo	確認刪除這條 MEMO 嗎？	確認刪除這條筆記嗎？
 values-zh-rTW	memos_supported_versions	Moe Memos 僅支援 Memos %1$s 和 Memos %2$s 至 %3$s。	=
@@ -246,7 +246,7 @@ values	app_name	MoeMemos	=
 values	memos	Memos	Notes
 values	new_memo	New Memo	New Note
 values	memo	Memo	Note
-values	about	About Moe Memos	=
+values	about	About Moe Memos	About
 values	remove_client_certificate_message	Moe Memos will no longer use the selected client certificate.	=
 values	input_login_information	Please input the login information of your \n[✍️memos](https://github.com/usememos/memos) server.	=
 values	delete_this_memo	Delete this memo?	Delete this note?

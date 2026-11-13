@@ -27,7 +27,9 @@ What it changes from Moe Memos:
     - The app makes an access token for this device, valid for a year and listed in Memos' settings as "Rootiest Notes on <device>".
     - Removing the account from the app revokes that token.
   - Local exports are named `RootiestNotes-Export-<time>.zip`. They keep Moe Memos' format, so either app restores them.
-- **About:** Settings > About links to Moe Memos, this source code, the [app's privacy policy](https://rootiest.com/privacy/notes-app), and a Rootiest support ticket for reporting problems.
+- **Settings:**
+  - The icons are [Tabler Icons](https://tabler.io/icons) outlines, as in other Rootiest projects (`app/src/rootiest/res/drawable/ic_tabler_*.xml`).
+  - Settings > About shows the app's version and links to Moe Memos, this source code, the [app's privacy policy](https://rootiest.com/privacy/notes-app), and a Rootiest support ticket for reporting problems.
 - **Releases:** they're published here for [Obtainium](https://obtainium.imranr.dev). Moe Memos' GitHub workflows and store listing were removed.
 
 The git history has every change, with dates. All of them are in the `rootiest` build flavor (below), so Moe Memos'
@@ -66,7 +68,7 @@ Where the Rootiest code lives:
   - the "note" wording, from `scripts/brand-wording.tsv`
   - the launcher shortcuts
   - the launcher icon, from [rootiest-icons](https://git.rootiest.dev/rootiest/rootiest-icons), expected next to this checkout
-- **Code hooks:** `Brand.kt`, `BrandColors.kt`, `AboutItems.kt`, `BrandSignIn.kt` and `BrandAccountHooks.kt` exist in both `app/src/rootiest/` and `app/src/upstream/`.
+- **Code hooks:** `Brand.kt`, `BrandColors.kt`, `AboutItems.kt`, `SettingIcons.kt`, `BrandSignIn.kt` and `BrandAccountHooks.kt` exist in both `app/src/rootiest/` and `app/src/upstream/`.
   - The rootiest copies hold the Rootiest values.
   - The upstream copies keep Moe Memos' values.
 - **RootiestID sign-in:** `app/src/rootiest/java/me/mudkip/moememos/rootiestid/`, with its tests in `app/src/testRootiest/`.
@@ -124,3 +126,6 @@ Google Play:
 Rootiest Notes for Android is free software under the [GNU General Public License v3](LICENSE), like Moe Memos.
 Copyright © Moe Memos' authors, and © 2026 Rootiest for the changes listed above. Moe Memos is a third-party
 client for memos, and neither project is affiliated with memos.
+
+The settings icons come from [Tabler Icons](https://github.com/tabler/tabler-icons) 3.51.0, under the MIT License,
+Copyright © 2020-2026 Paweł Kuna.

@@ -4,6 +4,8 @@
     <string name="wallpaper_colors_summary">使用壁纸的颜色，而不是 Catppuccin</string>
     <string name="based_on_moe_memos">基于 Moe Memos</string>
     <string name="source_code">源代码</string>
+    <!-- Settings > About, added on 2026-11-12 -->
+    <string name="version">版本</string>
     <string name="rootiest_id_signed_out">未登录</string>
     <string name="rootiest_id_working">正在登录…</string>
     <string name="rootiest_id_signed_in">已登录为 %1$s</string>

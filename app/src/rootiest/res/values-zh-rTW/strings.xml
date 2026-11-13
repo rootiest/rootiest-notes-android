@@ -5,7 +5,7 @@
     <string name="memos">筆記</string>
     <string name="new_memo">新筆記</string>
     <string name="memo">筆記</string>
-    <string name="about">關於 Rootiest Notes</string>
+    <string name="about">關於</string>
     <string name="delete_this_memo">確認刪除這條筆記嗎？</string>
     <string name="memos_supported_versions">Rootiest Notes 僅支援 Memos %1$s 和 Memos %2$s 至 %3$s。</string>
     <string name="local_account_description">僅在此裝置上儲存筆記。</string>

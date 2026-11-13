@@ -5,7 +5,7 @@
     <string name="memos">Notizen</string>
     <string name="new_memo">Neue Notiz</string>
     <string name="memo">Notiz</string>
-    <string name="about">Über Rootiest Notes</string>
+    <string name="about">Info</string>
     <string name="remove_client_certificate_message">Rootiest Notes wird das ausgewählte Clientzertifikat nicht mehr verwenden.</string>
     <string name="delete_this_memo">Diese Notiz löschen?</string>
     <string name="memos_supported_versions">Rootiest Notes unterstützt nur Memos %1$s und Memos %2$s bis %3$s.</string>
