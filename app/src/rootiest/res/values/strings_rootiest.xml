@@ -5,6 +5,8 @@
     <string name="wallpaper_colors_summary">Use colors from your wallpaper instead of Catppuccin</string>
     <string name="based_on_moe_memos">Based on Moe Memos</string>
     <string name="source_code">Source code</string>
+    <!-- Settings > About, added on 2026-11-12 -->
+    <string name="version">Version</string>
     <!-- RootiestID sign-in on the login page, added on 2026-11-12 -->
     <string name="rootiest_id" translatable="false">RootiestID</string>
     <string name="rootiest_id_signed_out">Not signed in</string>

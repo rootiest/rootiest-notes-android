@@ -4,6 +4,8 @@
     <string name="wallpaper_colors_summary">Usar as cores do seu papel de parede em vez do Catppuccin</string>
     <string name="based_on_moe_memos">Baseado no Moe Memos</string>
     <string name="source_code">Código-fonte</string>
+    <!-- Settings > About, added on 2026-11-12 -->
+    <string name="version">Versão</string>
     <string name="rootiest_id_signed_out">Não conectado</string>
     <string name="rootiest_id_working">Entrando…</string>
     <string name="rootiest_id_signed_in">Conectado como %1$s</string>

@@ -5,7 +5,7 @@
     <string name="memos">笔记</string>
     <string name="new_memo">新笔记</string>
     <string name="memo">笔记</string>
-    <string name="about">关于 Rootiest Notes</string>
+    <string name="about">关于</string>
     <string name="delete_this_memo">确认删除这条笔记吗？</string>
     <string name="memos_supported_versions">Rootiest Notes 仅支持 Memos %1$s 和 Memos %2$s 至 %3$s。</string>
     <string name="local_account_description">仅在此设备上保存笔记。</string>

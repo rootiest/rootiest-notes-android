@@ -4,6 +4,8 @@
     <string name="wallpaper_colors_summary">Використовувати кольори шпалер замість Catppuccin</string>
     <string name="based_on_moe_memos">Створено на основі Moe Memos</string>
     <string name="source_code">Вихідний код</string>
+    <!-- Settings > About, added on 2026-11-12 -->
+    <string name="version">Версія</string>
     <string name="rootiest_id_signed_out">Вхід не виконано</string>
     <string name="rootiest_id_working">Виконується вхід…</string>
     <string name="rootiest_id_signed_in">Вхід виконано як %1$s</string>

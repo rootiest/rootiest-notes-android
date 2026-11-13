@@ -8,8 +8,6 @@ package me.mudkip.moememos.ui.theme
 
 import android.content.Context
 import android.os.Build
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Palette
 import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
@@ -24,6 +22,7 @@ import androidx.glance.color.ColorProviders
 import androidx.glance.material3.ColorProviders
 import me.mudkip.moememos.R
 import me.mudkip.moememos.ext.string
+import me.mudkip.moememos.ui.page.settings.SettingIcons
 import me.mudkip.moememos.ui.page.settings.SettingSwitchItem
 import me.mudkip.moememos.widget.WidgetUpdater
 
@@ -171,7 +170,7 @@ fun BrandColorsSetting() {
     if (!wallpaperColorsAvailable) return
     val context = LocalContext.current
     SettingSwitchItem(
-        icon = Icons.Outlined.Palette,
+        icon = SettingIcons.colors,
         text = R.string.wallpaper_colors.string,
         subtitle = R.string.wallpaper_colors_summary.string,
         checked = wallpaperColors(context).value,

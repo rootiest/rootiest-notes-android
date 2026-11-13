@@ -4,6 +4,8 @@
     <string name="wallpaper_colors_summary">Farben deines Hintergrundbilds statt Catppuccin verwenden</string>
     <string name="based_on_moe_memos">Basiert auf Moe Memos</string>
     <string name="source_code">Quellcode</string>
+    <!-- Settings > About, added on 2026-11-12 -->
+    <string name="version">Version</string>
     <string name="rootiest_id_signed_out">Nicht angemeldet</string>
     <string name="rootiest_id_working">Anmeldung läuft…</string>
     <string name="rootiest_id_signed_in">Angemeldet als %1$s</string>

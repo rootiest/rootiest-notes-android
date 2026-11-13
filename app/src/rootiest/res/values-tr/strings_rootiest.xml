@@ -4,6 +4,8 @@
     <string name="wallpaper_colors_summary">Catppuccin yerine duvar kağıdınızın renklerini kullanın</string>
     <string name="based_on_moe_memos">Moe Memos tabanlıdır</string>
     <string name="source_code">Kaynak kodu</string>
+    <!-- Settings > About, added on 2026-11-12 -->
+    <string name="version">Sürüm</string>
     <string name="rootiest_id_signed_out">Oturum açılmadı</string>
     <string name="rootiest_id_working">Oturum açılıyor…</string>
     <string name="rootiest_id_signed_in">%1$s olarak oturum açıldı</string>

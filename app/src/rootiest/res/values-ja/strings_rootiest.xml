@@ -4,6 +4,8 @@
     <string name="wallpaper_colors_summary">Catppuccin の代わりに壁紙の色を使用します</string>
     <string name="based_on_moe_memos">Moe Memos をベースにしています</string>
     <string name="source_code">ソースコード</string>
+    <!-- Settings > About, added on 2026-11-12 -->
+    <string name="version">バージョン</string>
     <string name="rootiest_id_signed_out">サインインしていません</string>
     <string name="rootiest_id_working">サインイン中…</string>
     <string name="rootiest_id_signed_in">%1$s としてサインイン済み</string>

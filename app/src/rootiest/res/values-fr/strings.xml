@@ -5,7 +5,7 @@
     <string name="memos">Notes</string>
     <string name="new_memo">Nouvelle note</string>
     <string name="memo">Note</string>
-    <string name="about">À propos de Rootiest Notes</string>
+    <string name="about">À propos</string>
     <string name="delete_this_memo">Supprimer cette note ?</string>
     <string name="memos_supported_versions">Rootiest Notes prend uniquement en charge Memos %1$s et Memos %2$s à %3$s.</string>
     <string name="local_account_description">Stocker les notes uniquement sur cet appareil.</string>
