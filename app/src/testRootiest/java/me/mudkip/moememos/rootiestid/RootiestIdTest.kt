@@ -1,5 +1,7 @@
 package me.mudkip.moememos.rootiestid
 
+import kotlinx.serialization.json.jsonObject
+import kotlinx.serialization.json.jsonPrimitive
 import okhttp3.HttpUrl.Companion.toHttpUrl
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotEquals
@@ -114,6 +116,18 @@ class RootiestIdTest {
     fun normalizesTheHostLikeTheLoginPage() {
         assertEquals("https://notes.rootiest.com", RootiestId.normalizeHost(" notes.rootiest.com "))
         assertEquals("http://192.168.1.2:5230", RootiestId.normalizeHost("http://192.168.1.2:5230"))
+    }
+
+    @Test
+    fun signInNamesTheProviderForOldAndNewMemos() {
+        val credentials = RootiestIdApi.signInBody("identity-providers/00000004", "the-code", "the-verifier")
+            .getValue("ssoCredentials").jsonObject
+        // Memos 0.31 reads idpName, Memos 26.10 and later read identityProvider
+        assertEquals("identity-providers/00000004", credentials.getValue("idpName").jsonPrimitive.content)
+        assertEquals("identity-providers/00000004", credentials.getValue("identityProvider").jsonPrimitive.content)
+        assertEquals("the-code", credentials.getValue("code").jsonPrimitive.content)
+        assertEquals("dev.rootiest.notes:/oauth/callback", credentials.getValue("redirectUri").jsonPrimitive.content)
+        assertEquals("the-verifier", credentials.getValue("codeVerifier").jsonPrimitive.content)
     }
 
     @Test

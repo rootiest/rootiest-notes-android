@@ -1,6 +1,6 @@
 package me.mudkip.moememos.rootiestid
 
-// The Memos calls RootiestID sign-in needs (Memos 0.31 API), added for the rootiest build flavor on 2026-11-12.
+// The Memos calls RootiestID sign-in needs (Memos 0.31 and 26.x APIs), added for the rootiest build flavor on 2026-11-12.
 // [client] is the app's shared client (client certificate), without a token; Memos' API path rewriting is added here.
 
 import kotlinx.coroutines.Dispatchers
@@ -35,17 +35,8 @@ internal class RootiestIdApi(client: OkHttpClient, host: String) {
         json.decodeFromString<IdentityProvidersResponse>(call("GET", "identity-providers")).identityProviders
 
     /** Signs in to Memos with RootiestID's code; Memos swaps it for the user's identity. */
-    suspend fun signIn(idpName: String, code: String, codeVerifier: String): SignInResponse {
-        val body = buildJsonObject {
-            putJsonObject("ssoCredentials") {
-                put("idpName", idpName)
-                put("code", code)
-                put("redirectUri", RootiestId.REDIRECT_URI)
-                put("codeVerifier", codeVerifier)
-            }
-        }
-        return json.decodeFromString(call("POST", "auth/signin", body = body))
-    }
+    suspend fun signIn(idpName: String, code: String, codeVerifier: String): SignInResponse =
+        json.decodeFromString(call("POST", "auth/signin", body = signInBody(idpName, code, codeVerifier)))
 
     suspend fun createAccessToken(session: String, user: String, description: String, days: Int): CreatedToken {
         val body = buildJsonObject {
@@ -90,6 +81,21 @@ internal class RootiestIdApi(client: OkHttpClient, host: String) {
     companion object {
         private val JSON = "application/json".toMediaType()
         private val json = Json { ignoreUnknownKeys = true }
+
+        /**
+         * The sign-in request. The provider goes under both names: Memos 26.10 renamed `idpName` to
+         * `identityProvider`, and each version ignores the name it does not know, so one request works before and
+         * after a server upgrade.
+         */
+        fun signInBody(idpName: String, code: String, codeVerifier: String): JsonObject = buildJsonObject {
+            putJsonObject("ssoCredentials") {
+                put("idpName", idpName)
+                put("identityProvider", idpName)
+                put("code", code)
+                put("redirectUri", RootiestId.REDIRECT_URI)
+                put("codeVerifier", codeVerifier)
+            }
+        }
     }
 }
 
