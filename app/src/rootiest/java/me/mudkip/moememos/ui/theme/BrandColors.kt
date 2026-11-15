@@ -9,6 +9,7 @@ package me.mudkip.moememos.ui.theme
 import android.content.Context
 import android.os.Build
 import androidx.compose.material3.ColorScheme
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
@@ -163,6 +164,13 @@ fun brandColorScheme(darkTheme: Boolean, dynamicColor: Boolean): ColorScheme? {
 /** The widgets' colors, or null for upstream's (here: wallpaper colors, when the setting asks for them). */
 fun brandWidgetColors(context: Context): ColorProviders? =
     if (wallpaperColors(context).value) null else ColorProviders(light = LightScheme, dark = DarkScheme)
+
+/** The activity chart's busiest color, or null for upstream's (here: the accent fill, under the Rootiest palette). */
+@Composable
+fun brandHeatmapAccent(): Color? {
+    val scheme = MaterialTheme.colorScheme
+    return if (scheme === LightScheme || scheme === DarkScheme) scheme.primaryContainer else null
+}
 
 /** The wallpaper-colors switch in Settings > Preferences; nothing before Android 12, which has no wallpaper colors. */
 @Composable
