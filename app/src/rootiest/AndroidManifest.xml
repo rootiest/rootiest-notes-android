@@ -7,13 +7,28 @@
 
      RootiestID sign-in (2026-11-12): RootiestID sends the browser back to dev.rootiest.notes:/oauth/callback, which
      RootiestIdRedirectActivity hands to the login page. A custom scheme has no host, and without one Android ignores
-     the path, so the filter names only the scheme and the login page checks the rest of the address. -->
+     the path, so the filter names only the scheme and the login page checks the rest of the address.
+
+     Sharing any file (2026-11-15): upstream takes shared text and images only. These filters add every other type
+     (videos, audio, PDFs, documents), one or several at a time, as the Rootiest Notes web app does. Upstream's share
+     handling already attaches whatever arrives in EXTRA_STREAM, the same way the editor's attachment picker does. -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
     <application>
         <activity
             android:name="me.mudkip.moememos.MainActivity"
-            android:label="@string/memos" />
+            android:label="@string/memos">
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="*/*" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.SEND_MULTIPLE" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="*/*" />
+            </intent-filter>
+        </activity>
         <activity
             android:name="me.mudkip.moememos.rootiestid.RootiestIdRedirectActivity"
             android:exported="true"

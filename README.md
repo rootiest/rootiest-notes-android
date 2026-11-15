@@ -27,6 +27,7 @@ What it changes from Moe Memos:
     - The app makes an access token for this device, valid for a year and listed in Memos' settings as "Rootiest Notes on <device>".
     - Removing the account from the app revokes that token.
   - Local exports are named `RootiestNotes-Export-<time>.zip`. They keep Moe Memos' format, so either app restores them.
+- **Sharing:** other apps can share any file to it, one or several at a time, not only text and images. Each shared file is attached to a new note, as in the Rootiest Notes web app.
 - **Settings:**
   - The icons are [Tabler Icons](https://tabler.io/icons) outlines, as in other Rootiest projects (`app/src/rootiest/res/drawable/ic_tabler_*.xml`).
   - Settings > About shows the app's version and links to Moe Memos, this source code, the [app's privacy policy](https://rootiest.com/privacy/notes-app), and a Rootiest support ticket for reporting problems.
@@ -88,7 +89,7 @@ Where the Rootiest code lives:
    - If upstream added or reworded a string that mentions a memo, the script stops and names it.
    - Add or update that string's row in `scripts/brand-wording.tsv`, then run the script again.
 3. Review `git diff app/src/rootiest`.
-4. Check that the hooks still match upstream's code: `Theme.kt`, the widgets, `SettingsPage.kt`, `LoginPage.kt`, `AccountPage.kt` and `AccountService.kt`.
+4. Check that the hooks still match upstream's code: `Theme.kt`, the widgets, `SettingsPage.kt`, `LoginPage.kt`, `AccountPage.kt`, `AccountService.kt` and `ShareContent.kt` (shared files of every type must still reach the editor).
 5. Reset `rootiestRevision` in `app/rootiest.gradle` to 1.
 6. Build both flavors and run the tests, then open a pull request.
 
