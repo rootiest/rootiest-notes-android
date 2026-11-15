@@ -20,6 +20,7 @@ What it changes from Moe Memos:
 - **Wording:** items are called notes instead of memos, in every language.
 - **Colors:**
   - It uses the Rootiest palette: Catppuccin Mocha with a green accent in dark mode, and Latte with a flamingo accent in light mode.
+  - The activity chart shades from the background toward the theme's accent, instead of upstream's fixed greens.
   - Settings > Preferences > *Wallpaper colors* switches to wallpaper colors on Android 12 and later.
 - **Sign-in and exports:**
   - The sign-in page starts with `https://notes.rootiest.com`.
@@ -89,7 +90,7 @@ Where the Rootiest code lives:
    - If upstream added or reworded a string that mentions a memo, the script stops and names it.
    - Add or update that string's row in `scripts/brand-wording.tsv`, then run the script again.
 3. Review `git diff app/src/rootiest`.
-4. Check that the hooks still match upstream's code: `Theme.kt`, the widgets, `SettingsPage.kt`, `LoginPage.kt`, `AccountPage.kt`, `AccountService.kt` and `ShareContent.kt` (shared files of every type must still reach the editor).
+4. Check that the hooks still match upstream's code: `Theme.kt`, the widgets, `SettingsPage.kt`, `LoginPage.kt`, `AccountPage.kt`, `AccountService.kt`, `HeatmapStat.kt` and `ShareContent.kt` (shared files of every type must still reach the editor).
 5. Reset `rootiestRevision` in `app/rootiest.gradle` to 1.
 6. Build both flavors and run the tests, then open a pull request.
 
@@ -103,7 +104,8 @@ Releases are signed with the Rootiest Notes release key, which is never in this 
 To release:
 
 1. Raise `rootiestRevision` in `app/rootiest.gradle` (or merge a new upstream release) through a pull request.
-2. On `main`, run `scripts/release.sh --dry-run`, then `scripts/release.sh`.
+2. On `main`, run `scripts/release.sh --dry-run`, then `scripts/release.sh`. It needs `gt`, the Gitea CLI (package
+   `gitea-cli`), signed in to `https://git.rootiest.dev`.
 
 It publishes `rootiest-notes-<version>.apk` as the Gitea release `v<version>`, with the pull requests merged since the
 last release as its notes, and leaves the Google Play bundle in `build/play/`. Then it releases that bundle on Google Play's
