@@ -109,11 +109,13 @@ To release:
 
 It publishes `rootiest-notes-<version>.apk` as the Gitea release `v<version>`, with the pull requests merged since the
 last release as its notes, and leaves the Google Play bundle in `build/play/`. Then it releases that bundle on Google Play's
-internal testing track with `scripts/play-upload.py`. Its release notes list only the pull requests people notice in the
+internal and closed testing tracks (`internal` and `alpha`, uploaded once) with `scripts/play-upload.py`. Its release notes list only the pull requests people notice in the
 app: `feat`, `fix` and `perf`, but not those scoped to `build`, `ci`, `deps` or `release`. They drop the type and
 number, spell product names such as RootiestID properly (the `play_names` list in `release.sh`), and are cut to Play's
 500 characters. `--dry-run` signs in to Play and lists the tracks instead. If
-the upload fails, the Gitea release is already out, and `release.sh` prints the command to retry it.
+the upload fails, the Gitea release is already out, and `release.sh` prints the command to retry it. A version already on
+internal testing goes to closed testing on its own, with its notes, with
+`scripts/play-upload.py --package dev.rootiest.notes --promote internal=alpha` (nothing is uploaded).
 
 Google Play:
 
