@@ -32,12 +32,42 @@ What it changes from Moe Memos:
 - **Settings:**
   - The icons are [Tabler Icons](https://tabler.io/icons) outlines, as in other Rootiest projects (`app/src/rootiest/res/drawable/ic_tabler_*.xml`).
   - Settings > About shows the app's version and links to Moe Memos, this source code, the [app's privacy policy](https://rootiest.com/privacy/notes-app), and a Rootiest support ticket for reporting problems.
-- **Releases:** they're published here for [Obtainium](https://obtainium.imranr.dev). Moe Memos' GitHub workflows and store listing were removed.
+- **Releases:** they're published here for [Obtainium](https://obtainium.imranr.dev) and on Google Play's closed testing track. Moe Memos' GitHub workflows and store listing were removed.
 
 The git history has every change, with dates. All of them are in the `rootiest` build flavor (below), so Moe Memos'
 own code is changed only where it calls into the flavor.
 
 ## Installing
+
+Get it from Google Play's closed test, or download the APK yourself. Both are signed with the same key, so either one
+updates the other. It installs alongside Moe Memos.
+
+### Google Play (closed testing)
+
+Rootiest Notes is in closed testing on Google Play. Anyone can join. Do all three steps with **the same Google account
+your phone's Play Store uses**:
+
+1. **Join** the [Rootiest Notes Google Group](https://groups.google.com/g/rootiest-notes).
+2. **Opt in** to testing at
+   [play.google.com/apps/testing/dev.rootiest.notes](https://play.google.com/apps/testing/dev.rootiest.notes). It works
+   from any browser.
+3. **Install** it from [Google Play](https://play.google.com/store/apps/details?id=dev.rootiest.notes). Updates then
+   arrive like any other app's.
+
+To try it without an account on a Memos server, choose **Add Local Account** on the first screen.
+
+Please keep the app installed for at least **14 days**: Google needs that before the app can be published to everyone.
+
+- **Already got a "welcome to the group" email?** You're a member: go straight to step 2.
+- **"Item not found" in the Play Store:** the Play Store is signed in to a different Google account than the one in the
+  group. Switch accounts in the Play Store (tap your profile picture), then open the install link again.
+- **The opt-in page says you can't join:** you're not in the group yet, or you just joined. Wait a few minutes and
+  reload. Google can take up to an hour to pass new testers through.
+
+The group is for announcements only. To report a problem, open **Settings → About → Report an Issue** in the app, or go
+to [support.rootiest.dev](https://support.rootiest.dev).
+
+### APK and Obtainium
 
 In [Obtainium](https://obtainium.imranr.dev), add the app from `https://git.rootiest.dev/rootiest/rootiest-notes-android`
 with the APK filter `^rootiest-notes-[0-9]`. Each release is also on the
