@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # release.sh [--dry-run]: build the signed Rootiest Notes release APK and publish it as the Gitea release v<version>, then
-# release the app bundle on Google Play's internal testing track when this machine has the Play key; without it the bundle
-# waits in build/play/ for Play Console.
+# release the app bundle on Google Play's internal and closed testing tracks when this machine has the Play key; without
+# it the bundle waits in build/play/ for Play Console.
 # <version> is upstream's versionName (app/build.gradle) plus "-r<rootiestRevision>" (app/rootiest.gradle), e.g. v2.1.0-r1.
 # Run on the machine that holds the release key (README, "Releases"), from a clean main that matches origin/main, after
 # bumping rootiestRevision (or rebasing onto a new upstream release) through a PR. --dry-run builds and checks
@@ -106,9 +106,10 @@ gt release create "$tag" --repo "$REPO" --target "$(git rev-parse HEAD)" --title
   --notes-file "$out/notes.md" --asset "$out/rootiest-notes-$ver.apk"
 echo "release: published https://git.rootiest.dev/$REPO/releases/tag/$tag"
 play_upload=(scripts/play-upload.py --package dev.rootiest.notes --key "$play_key" --notes "$out/play-notes.txt"
-  "$play/rootiest-notes-$ver.aab")
+  "$play/rootiest-notes-$ver.aab=internal,alpha")
 if [ -f "$play_key" ]; then
-  "${play_upload[@]}" || die "the Gitea release is out, but not the Play one; retry with: ${play_upload[*]}"
+  printf -v retry '%q ' "${play_upload[@]}"
+  "${play_upload[@]}" || die "the Gitea release is out, but not the Play one; retry with: ${retry% }"
 else
   echo "release: no Play key at $play_key: upload the bundle in $play/ in Play Console"
 fi
