@@ -6,9 +6,11 @@ import android.security.keystore.KeyGenParameterSpec
 import android.security.keystore.KeyProperties
 import androidx.core.content.edit
 import dagger.hilt.android.qualifiers.ApplicationContext
+import timber.log.Timber
 import java.nio.charset.StandardCharsets
 import java.security.GeneralSecurityException
 import java.security.KeyStore
+import java.security.ProviderException
 import java.util.Base64
 import javax.crypto.Cipher
 import javax.crypto.KeyGenerator
@@ -29,11 +31,16 @@ class SecureTokenStorage @Inject constructor(
         KeyStore.getInstance(ANDROID_KEY_STORE).apply { load(null) }
     }
 
+    /**
+     * The account's token, or null when none is stored or it cannot be decrypted now. A token that fails to decrypt
+     * is kept, not deleted: the Android Keystore can fail for a moment (after an update, or while busy), and deleting
+     * the token then signs the account out for good. It is tried once more, and again on the next read.
+     */
     fun getToken(accountKey: String): String? {
         val encrypted = sharedPreferences.getString(accountKey, null) ?: return null
-        val decrypted = decrypt(encrypted)
+        val decrypted = decrypt(encrypted) ?: decrypt(encrypted)
         if (decrypted == null) {
-            removeToken(accountKey)
+            Timber.w("Access token of an account could not be decrypted; it is kept")
         }
         return decrypted
     }
@@ -65,6 +72,9 @@ class SecureTokenStorage @Inject constructor(
             }"
         } catch (_: GeneralSecurityException) {
             null
+        } catch (_: ProviderException) {
+            // the Keystore's own failures (busy, or a key it cannot use) come as this unchecked exception
+            null
         }
     }
 
@@ -82,6 +92,8 @@ class SecureTokenStorage @Inject constructor(
             cipher.init(Cipher.DECRYPT_MODE, getOrCreateSecretKey(), spec)
             String(cipher.doFinal(cipherBytes), StandardCharsets.UTF_8)
         } catch (_: GeneralSecurityException) {
+            null
+        } catch (_: ProviderException) {
             null
         } catch (_: IllegalArgumentException) {
             null
