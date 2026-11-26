@@ -3,11 +3,14 @@ package me.mudkip.moememos.rootiestid
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
 import okhttp3.HttpUrl.Companion.toHttpUrl
+import kotlinx.serialization.json.Json
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import java.time.Instant
 
 class RootiestIdTest {
     private val rootiestId = IdentityProvider(
@@ -136,5 +139,47 @@ class RootiestIdTest {
             "9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08",
             RootiestId.tokenHash("test"),
         )
+    }
+
+    @Test
+    fun findsTheUserThatOwnsAToken() {
+        assertEquals("users/rootiest", RootiestId.tokenOwner("users/rootiest/personalAccessTokens/5defc791"))
+        assertNull(RootiestId.tokenOwner("users/rootiest"))
+        assertNull(RootiestId.tokenOwner("users//personalAccessTokens/x"))
+        assertNull(RootiestId.tokenOwner("memos/1/personalAccessTokens/x"))
+        assertNull(RootiestId.tokenOwner(""))
+    }
+
+    @Test
+    fun renewsATokenOnlyInItsLastMonth() {
+        val now = Instant.parse("2026-11-26T12:00:00Z")
+        assertFalse(RootiestId.needsRenewal("2027-11-26T12:00:00Z", now))
+        assertFalse(RootiestId.needsRenewal("2026-12-27T12:00:00Z", now))
+        assertTrue(RootiestId.needsRenewal("2026-12-25T12:00:00Z", now))
+        assertTrue(RootiestId.needsRenewal("2026-11-20T12:00:00.123456789Z", now))
+        // never expires, or an answer the app cannot read: keep the token
+        assertFalse(RootiestId.needsRenewal(null, now))
+        assertFalse(RootiestId.needsRenewal("", now))
+        assertFalse(RootiestId.needsRenewal("next year", now))
+    }
+
+    @Test
+    fun readsTokenExpiryFromOldAndNewMemos() {
+        val json = Json { ignoreUnknownKeys = true }
+        // Memos 26.10 and later
+        val new = json.decodeFromString<TokensResponse>(
+            """{"personalAccessTokens":[{"name":"users/rootiest/personalAccessTokens/a","description":"d",""" +
+                """"createTime":"2026-11-12T19:27:49Z","expireTime":"2027-11-12T19:27:49.741558647Z"}]}"""
+        ).personalAccessTokens.single()
+        assertEquals("2027-11-12T19:27:49.741558647Z", new.expires)
+        assertEquals("d", new.description)
+        // Memos 0.31
+        val old = json.decodeFromString<TokensResponse>(
+            """{"personalAccessTokens":[{"name":"users/1/personalAccessTokens/b","expiresAt":"2027-01-01T00:00:00Z"}]}"""
+        ).personalAccessTokens.single()
+        assertEquals("2027-01-01T00:00:00Z", old.expires)
+        // never expires
+        val never = json.decodeFromString<TokensResponse>("""{"personalAccessTokens":[{"name":"users/1/personalAccessTokens/c"}]}""")
+        assertNull(never.personalAccessTokens.single().expires)
     }
 }

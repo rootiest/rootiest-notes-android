@@ -38,6 +38,11 @@ internal class RootiestIdApi(client: OkHttpClient, host: String) {
     suspend fun signIn(idpName: String, code: String, codeVerifier: String): SignInResponse =
         json.decodeFromString(call("POST", "auth/signin", body = signInBody(idpName, code, codeVerifier)))
 
+    /** The access tokens of [user], signed in with [token]. */
+    suspend fun accessTokens(token: String, user: String): List<TokenInfo> =
+        json.decodeFromString<TokensResponse>(call("GET", "$user/personalAccessTokens", token)).personalAccessTokens
+
+    /** Makes an access token for [user], signed in with [session]: a sign-in session or another access token. */
     suspend fun createAccessToken(session: String, user: String, description: String, days: Int): CreatedToken {
         val body = buildJsonObject {
             put("description", description)
@@ -110,5 +115,16 @@ internal data class MemosUser(val name: String = "", val username: String = "", 
 @Serializable
 internal data class CreatedToken(val personalAccessToken: TokenInfo = TokenInfo(), val token: String = "")
 
+/** An access token as Memos lists it: Memos 26.10 renamed `expiresAt` to `expireTime`, so either may be set. */
 @Serializable
-internal data class TokenInfo(val name: String = "")
+internal data class TokenInfo(
+    val name: String = "",
+    val description: String = "",
+    val expireTime: String? = null,
+    val expiresAt: String? = null,
+) {
+    val expires: String? get() = expireTime ?: expiresAt
+}
+
+@Serializable
+internal data class TokensResponse(val personalAccessTokens: List<TokenInfo> = emptyList())

@@ -3,6 +3,7 @@ package me.mudkip.moememos.rootiestid
 // RootiestID sign-in for the rootiest build flavor, added on 2026-11-12: the parts that need no Android, so the JVM
 // tests cover them. The browser sign-in is OAuth 2 with PKCE (RFC 7636) against the Memos server's own RootiestID
 // identity provider; Memos swaps the code with its client secret, then the app makes a personal access token.
+// Since 2026-11-26 the app also replaces that token before it expires (RootiestIdRenewer).
 
 import kotlinx.serialization.Serializable
 import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
@@ -10,6 +11,9 @@ import java.net.URI
 import java.net.URLDecoder
 import java.security.MessageDigest
 import java.security.SecureRandom
+import java.time.Duration
+import java.time.Instant
+import java.time.format.DateTimeParseException
 import java.util.Base64
 
 internal object RootiestId {
@@ -24,6 +28,30 @@ internal object RootiestId {
 
     /** How long a sign-in started in the browser may take before its answer is refused. */
     const val REQUEST_TTL_MS = 10 * 60 * 1000L
+
+    /** An access token the app made is replaced once it expires within this many days. */
+    const val RENEW_DAYS = 30
+
+    /** How often the app asks the server when its access token expires. */
+    const val RENEW_CHECK_MS = 24 * 60 * 60 * 1000L
+
+    /** The user that owns the access token [name] (`users/{user}/personalAccessTokens/{id}`), or null. */
+    fun tokenOwner(name: String): String? {
+        val parts = name.split('/')
+        if (parts.size != 4 || parts[0] != "users" || parts[1].isEmpty() || parts[2] != "personalAccessTokens") return null
+        return "users/${parts[1]}"
+    }
+
+    /** Whether a token that expires at [expireTime] (RFC 3339; null or blank: never) is due for a replacement at [now]. */
+    fun needsRenewal(expireTime: String?, now: Instant): Boolean {
+        if (expireTime.isNullOrBlank()) return false
+        val expires = try {
+            Instant.parse(expireTime)
+        } catch (e: DateTimeParseException) {
+            return false
+        }
+        return expires.isBefore(now.plus(Duration.ofDays(RENEW_DAYS.toLong())))
+    }
 
     private val random = SecureRandom()
 
