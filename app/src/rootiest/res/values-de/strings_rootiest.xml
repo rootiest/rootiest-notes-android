@@ -14,4 +14,5 @@
     <string name="rootiest_id_expired">Diese RootiestID-Anmeldung ist abgelaufen. Bitte versuche es erneut.</string>
     <string name="rootiest_id_no_browser">Für die Anmeldung mit RootiestID wird ein Webbrowser benötigt</string>
     <string name="rootiest_id_failed">Anmeldung mit RootiestID fehlgeschlagen: %1$s</string>
+    <string name="access_token_invalid_relogin">Dieses Konto ist beim Server nicht mehr angemeldet. Melde dich erneut mit RootiestID oder mit einem neuen Zugriffstoken an.</string>
 </resources>

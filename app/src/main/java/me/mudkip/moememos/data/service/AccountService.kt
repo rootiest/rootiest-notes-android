@@ -8,6 +8,7 @@ import com.skydoves.sandwich.getOrNull
 import com.skydoves.sandwich.getOrThrow
 import com.skydoves.sandwich.retrofit.adapters.ApiResponseCallAdapterFactory
 import dagger.hilt.android.qualifiers.ApplicationContext
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -134,7 +135,34 @@ class AccountService @Inject constructor(
                 initialization.complete(Unit)
             } catch (e: Throwable) {
                 initialization.completeExceptionally(e)
+                return@launch
             }
+            renewAccessTokens()
+        }
+    }
+
+    /**
+     * Lets the build flavor replace account tokens that expire soon. A new token is stored for the account's next
+     * start, not swapped into the running one, so a sync in progress keeps a valid token.
+     */
+    private suspend fun renewAccessTokens() {
+        for (account in accounts.first()) {
+            val info = (account as? Account.MemosV1)?.info ?: continue
+            if (info.accessToken.isEmpty()) continue
+            val renewed = try {
+                brandRenewAccessToken(context, okHttpClient, info.host, info.accessToken)
+            } catch (e: Exception) {
+                if (e is CancellationException) throw e
+                null
+            } ?: continue
+            val saved = mutex.withLock {
+                val key = account.accountKey()
+                val stillUsed = context.settingsDataStore.data.first().usersList.any { it.accountKey == key } &&
+                    secureTokenStorage.getToken(key) == info.accessToken
+                if (stillUsed) secureTokenStorage.saveToken(key, renewed)
+                stillUsed
+            }
+            if (!saved) brandOnRenewedTokenUnused(context, okHttpClient, renewed)
         }
     }
 

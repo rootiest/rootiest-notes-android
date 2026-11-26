@@ -17,4 +17,6 @@
     <string name="rootiest_id_expired">That RootiestID sign-in expired. Please try again.</string>
     <string name="rootiest_id_no_browser">Signing in with RootiestID needs a web browser</string>
     <string name="rootiest_id_failed">Couldn\'t sign in with RootiestID: %1$s</string>
+    <!-- Replaces upstream's "create a never expire access token" message, added on 2026-11-26 -->
+    <string name="access_token_invalid_relogin">This account is no longer signed in to the server. Sign in again with RootiestID, or with a new access token.</string>
 </resources>
