@@ -14,4 +14,5 @@
     <string name="rootiest_id_expired">Термін цього входу через RootiestID минув. Спробуйте ще раз.</string>
     <string name="rootiest_id_no_browser">Для входу через RootiestID потрібен веббраузер</string>
     <string name="rootiest_id_failed">Не вдалося увійти через RootiestID: %1$s</string>
+    <string name="access_token_invalid_relogin">Цей обліковий запис більше не авторизований на сервері. Увійдіть знову через RootiestID або з новим токеном доступу.</string>
 </resources>

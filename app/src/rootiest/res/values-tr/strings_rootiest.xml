@@ -14,4 +14,5 @@
     <string name="rootiest_id_expired">Bu RootiestID oturum açma işleminin süresi doldu. Lütfen tekrar deneyin.</string>
     <string name="rootiest_id_no_browser">RootiestID ile oturum açmak için bir web tarayıcısı gerekir</string>
     <string name="rootiest_id_failed">RootiestID ile oturum açılamadı: %1$s</string>
+    <string name="access_token_invalid_relogin">Bu hesabın sunucudaki oturumu artık geçerli değil. RootiestID ile veya yeni bir erişim belirteciyle tekrar giriş yapın.</string>
 </resources>

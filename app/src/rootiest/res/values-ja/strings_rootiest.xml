@@ -14,4 +14,5 @@
     <string name="rootiest_id_expired">RootiestID のサインインの有効期限が切れました。もう一度お試しください。</string>
     <string name="rootiest_id_no_browser">RootiestID でサインインするには Web ブラウザが必要です</string>
     <string name="rootiest_id_failed">RootiestID でサインインできませんでした: %1$s</string>
+    <string name="access_token_invalid_relogin">このアカウントはサーバーにサインインしていません。RootiestID または新しいアクセストークンでもう一度サインインしてください。</string>
 </resources>

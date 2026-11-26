@@ -14,4 +14,5 @@
     <string name="rootiest_id_expired">Phiên đăng nhập RootiestID này đã hết hạn. Vui lòng thử lại.</string>
     <string name="rootiest_id_no_browser">Cần có trình duyệt web để đăng nhập bằng RootiestID</string>
     <string name="rootiest_id_failed">Không thể đăng nhập bằng RootiestID: %1$s</string>
+    <string name="access_token_invalid_relogin">Tài khoản này không còn đăng nhập vào máy chủ. Hãy đăng nhập lại bằng RootiestID hoặc bằng một mã truy cập mới.</string>
 </resources>

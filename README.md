@@ -26,7 +26,9 @@ What it changes from Moe Memos:
   - The sign-in page starts with `https://notes.rootiest.com`.
   - On a server that offers RootiestID sign-in, **Use RootiestID** signs in in the browser instead of pasting an access token:
     - The app makes an access token for this device, valid for a year and listed in Memos' settings as "Rootiest Notes on <device>".
+    - A month before that token expires, the app makes a new one for the next start and then revokes the old one, so the account stays signed in.
     - Removing the account from the app revokes that token.
+  - When the server no longer accepts an account's token, the app asks to sign in again with RootiestID (or a new access token), not to create a token that never expires.
   - Local exports are named `RootiestNotes-Export-<time>.zip`. They keep Moe Memos' format, so either app restores them.
 - **Sharing:** other apps can share any file to it, one or several at a time, not only text and images. Each shared file is attached to a new note, as in the Rootiest Notes web app.
 - **Settings:**
@@ -35,7 +37,8 @@ What it changes from Moe Memos:
 - **Releases:** they're published here for [Obtainium](https://obtainium.imranr.dev) and on Google Play's closed testing track. Moe Memos' GitHub workflows and store listing were removed.
 
 The git history has every change, with dates. All of them are in the `rootiest` build flavor (below), so Moe Memos'
-own code is changed only where it calls into the flavor.
+own code is changed only where it calls into the flavor, and in one fix that applies to both flavors: an access token
+the Android Keystore fails to decrypt is kept and tried again, where Moe Memos deletes it and signs the account out.
 
 ## Installing
 

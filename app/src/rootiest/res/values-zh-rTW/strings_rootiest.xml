@@ -14,4 +14,5 @@
     <string name="rootiest_id_expired">此 RootiestID 登入已逾期，請再試一次。</string>
     <string name="rootiest_id_no_browser">使用 RootiestID 登入需要網頁瀏覽器</string>
     <string name="rootiest_id_failed">無法使用 RootiestID 登入：%1$s</string>
+    <string name="access_token_invalid_relogin">此帳號在伺服器上的登入已失效。請使用 RootiestID 或新的存取權杖重新登入。</string>
 </resources>

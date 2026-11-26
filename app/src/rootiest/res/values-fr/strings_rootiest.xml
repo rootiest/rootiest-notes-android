@@ -14,4 +14,5 @@
     <string name="rootiest_id_expired">Cette connexion RootiestID a expiré. Veuillez réessayer.</string>
     <string name="rootiest_id_no_browser">La connexion avec RootiestID nécessite un navigateur web</string>
     <string name="rootiest_id_failed">Impossible de se connecter avec RootiestID : %1$s</string>
+    <string name="access_token_invalid_relogin">Ce compte n\'est plus connecté au serveur. Reconnectez-vous avec RootiestID ou avec un nouveau jeton d\'accès.</string>
 </resources>
