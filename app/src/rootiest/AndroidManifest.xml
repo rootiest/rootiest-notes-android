@@ -11,7 +11,11 @@
 
      Sharing any file (2026-11-15): upstream takes shared text and images only. These filters add every other type
      (videos, audio, PDFs, documents), one or several at a time, as the Rootiest Notes web app does. Upstream's share
-     handling already attaches whatever arrives in EXTRA_STREAM, the same way the editor's attachment picker does. -->
+     handling already attaches whatever arrives in EXTRA_STREAM, the same way the editor's attachment picker does.
+
+     Notes role (2026-12-06): the CREATE_NOTE filter with showWhenLocked and turnScreenOn lets Rootiest Notes be chosen
+     as the default notes app (Android 14 and later). QuickNoteActivity only writes new notes, so it can open over the
+     lock screen. Its own task affinity, kept out of recents, stops it from bringing the app's main task with it. -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
     <application>
@@ -27,6 +31,21 @@
                 <action android:name="android.intent.action.SEND_MULTIPLE" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <data android:mimeType="*/*" />
+            </intent-filter>
+        </activity>
+        <activity
+            android:name="me.mudkip.moememos.quicknote.QuickNoteActivity"
+            android:exported="true"
+            android:excludeFromRecents="true"
+            android:resizeableActivity="true"
+            android:showWhenLocked="true"
+            android:taskAffinity="dev.rootiest.notes.quicknote"
+            android:theme="@style/Theme.MoeMemos"
+            android:turnScreenOn="true"
+            tools:targetApi="27">
+            <intent-filter>
+                <action android:name="android.intent.action.CREATE_NOTE" />
+                <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
         </activity>
         <activity

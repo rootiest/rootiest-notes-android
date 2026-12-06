@@ -15,4 +15,6 @@
     <string name="rootiest_id_no_browser">Für die Anmeldung mit RootiestID wird ein Webbrowser benötigt</string>
     <string name="rootiest_id_failed">Anmeldung mit RootiestID fehlgeschlagen: %1$s</string>
     <string name="access_token_invalid_relogin">Dieses Konto ist beim Server nicht mehr angemeldet. Melde dich erneut mit RootiestID oder mit einem neuen Zugriffstoken an.</string>
+    <string name="quick_note_open_app">In Rootiest Notes öffnen</string>
+    <string name="quick_note_no_account">Füge in Rootiest Notes ein Konto hinzu, um hier Notizen zu schreiben.</string>
 </resources>

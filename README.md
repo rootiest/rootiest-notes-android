@@ -31,6 +31,10 @@ What it changes from Moe Memos:
   - When the server no longer accepts an account's token, the app asks to sign in again with RootiestID (or a new access token), not to create a token that never expires.
   - Local exports are named `RootiestNotes-Export-<time>.zip`. They keep Moe Memos' format, so either app restores them.
 - **Sharing:** other apps can share any file to it, one or several at a time, not only text and images. Each shared file is attached to a new note, as in the Rootiest Notes web app.
+- **Default notes app:** on Android 14 and later it can be chosen as the default notes app (Settings > Apps > Default
+  apps > Notes app, where the phone offers it). The system then opens a quick note, for example from the lock screen
+  or a stylus button. Over the lock screen the quick note only writes a new note and shows nothing already saved;
+  **Open in Rootiest Notes** unlocks the phone and carries the text into the full editor.
 - **Settings:**
   - The icons are [Tabler Icons](https://tabler.io/icons) outlines, as in other Rootiest projects (`app/src/rootiest/res/drawable/ic_tabler_*.xml`).
   - Settings > About shows the app's version and links to Moe Memos, this source code, the [app's privacy policy](https://rootiest.com/privacy/notes-app), and a Rootiest support ticket for reporting problems.
@@ -115,6 +119,8 @@ Where the Rootiest code lives:
   - The rootiest copies hold the Rootiest values.
   - The upstream copies keep Moe Memos' values.
 - **RootiestID sign-in:** `app/src/rootiest/java/me/mudkip/moememos/rootiestid/`, with its tests in `app/src/testRootiest/`.
+- **Quick note (default notes app):** `app/src/rootiest/java/me/mudkip/moememos/quicknote/`, declared in
+  `app/src/rootiest/AndroidManifest.xml`.
 
 `python3 scripts/brand.py --check` reports any generated file that's out of date.
 

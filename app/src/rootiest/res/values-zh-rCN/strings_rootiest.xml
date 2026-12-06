@@ -15,4 +15,6 @@
     <string name="rootiest_id_no_browser">使用 RootiestID 登录需要网页浏览器</string>
     <string name="rootiest_id_failed">无法使用 RootiestID 登录：%1$s</string>
     <string name="access_token_invalid_relogin">此账号在服务器上的登录已失效。请使用 RootiestID 或新的访问令牌重新登录。</string>
+    <string name="quick_note_open_app">在 Rootiest Notes 中打开</string>
+    <string name="quick_note_no_account">请先在 Rootiest Notes 中添加账户，才能在这里写笔记。</string>
 </resources>

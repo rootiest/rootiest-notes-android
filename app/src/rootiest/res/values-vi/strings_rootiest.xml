@@ -15,4 +15,6 @@
     <string name="rootiest_id_no_browser">Cần có trình duyệt web để đăng nhập bằng RootiestID</string>
     <string name="rootiest_id_failed">Không thể đăng nhập bằng RootiestID: %1$s</string>
     <string name="access_token_invalid_relogin">Tài khoản này không còn đăng nhập vào máy chủ. Hãy đăng nhập lại bằng RootiestID hoặc bằng một mã truy cập mới.</string>
+    <string name="quick_note_open_app">Mở trong Rootiest Notes</string>
+    <string name="quick_note_no_account">Thêm tài khoản trong Rootiest Notes để viết ghi chú tại đây.</string>
 </resources>

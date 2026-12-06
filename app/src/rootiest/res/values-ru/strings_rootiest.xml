@@ -15,4 +15,6 @@
     <string name="rootiest_id_no_browser">Для входа через RootiestID нужен веб-браузер</string>
     <string name="rootiest_id_failed">Не удалось войти через RootiestID: %1$s</string>
     <string name="access_token_invalid_relogin">Эта учётная запись больше не авторизована на сервере. Войдите снова через RootiestID или с новым токеном доступа.</string>
+    <string name="quick_note_open_app">Открыть в Rootiest Notes</string>
+    <string name="quick_note_no_account">Добавьте аккаунт в Rootiest Notes, чтобы писать заметки здесь.</string>
 </resources>
