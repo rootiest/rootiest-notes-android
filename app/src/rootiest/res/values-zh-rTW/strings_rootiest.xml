@@ -15,4 +15,6 @@
     <string name="rootiest_id_no_browser">使用 RootiestID 登入需要網頁瀏覽器</string>
     <string name="rootiest_id_failed">無法使用 RootiestID 登入：%1$s</string>
     <string name="access_token_invalid_relogin">此帳號在伺服器上的登入已失效。請使用 RootiestID 或新的存取權杖重新登入。</string>
+    <string name="quick_note_open_app">在 Rootiest Notes 中開啟</string>
+    <string name="quick_note_no_account">請先在 Rootiest Notes 中新增帳戶，才能在這裡寫筆記。</string>
 </resources>

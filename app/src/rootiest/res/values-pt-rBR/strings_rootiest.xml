@@ -15,4 +15,6 @@
     <string name="rootiest_id_no_browser">Entrar com RootiestID requer um navegador</string>
     <string name="rootiest_id_failed">Não foi possível entrar com RootiestID: %1$s</string>
     <string name="access_token_invalid_relogin">Esta conta não está mais conectada ao servidor. Entre novamente com o RootiestID ou com um novo token de acesso.</string>
+    <string name="quick_note_open_app">Abrir no Rootiest Notes</string>
+    <string name="quick_note_no_account">Adicione uma conta no Rootiest Notes para escrever notas aqui.</string>
 </resources>

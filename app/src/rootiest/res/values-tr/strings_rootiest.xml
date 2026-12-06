@@ -15,4 +15,6 @@
     <string name="rootiest_id_no_browser">RootiestID ile oturum açmak için bir web tarayıcısı gerekir</string>
     <string name="rootiest_id_failed">RootiestID ile oturum açılamadı: %1$s</string>
     <string name="access_token_invalid_relogin">Bu hesabın sunucudaki oturumu artık geçerli değil. RootiestID ile veya yeni bir erişim belirteciyle tekrar giriş yapın.</string>
+    <string name="quick_note_open_app">Rootiest Notes\'ta aç</string>
+    <string name="quick_note_no_account">Burada not yazmak için Rootiest Notes\'a bir hesap ekleyin.</string>
 </resources>
