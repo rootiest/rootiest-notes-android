@@ -10,7 +10,7 @@ so it also works with any other Memos server Moe Memos supports, or with notes k
 
 This app is based on [Moe Memos for Android](https://github.com/mudkipme/MoeMemosAndroid) by mudkip and its
 contributors. It was forked from Moe Memos 2.1.0 on 2026-11-11 and has been modified since. Moe Memos' authors haven't
-endorsed or reviewed it, so please report problems with this app to Rootiest, not to Moe Memos.
+endorsed or reviewed it, so please report problems with this app to Rootiest Solutions, not to Moe Memos.
 
 What it changes from Moe Memos:
 
