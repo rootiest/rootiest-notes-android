@@ -21,6 +21,7 @@
     <application>
         <activity
             android:name="me.mudkip.moememos.MainActivity"
+            android:exported="true"
             android:label="@string/memos">
             <intent-filter>
                 <action android:name="android.intent.action.SEND" />

@@ -35,6 +35,11 @@ android {
         }
     }
 
+    lint {
+        // Upstream adds texts before their translations; until those arrive, the app shows them in English.
+        informational += 'MissingTranslation'
+    }
+
     flavorDimensions += 'brand'
     productFlavors {
         rootiest {
