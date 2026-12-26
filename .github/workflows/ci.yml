@@ -1,0 +1,39 @@
+# GitHub-only workflow. Why Gitea could not run it: the Android build needs the Android SDK and a Gradle
+# daemon with about 2 GB of heap, and there is no heavy-build Gitea runner; GitHub's ubuntu image already
+# carries the SDK with its licences accepted. It runs on the branches a Gitea push mirror copies to GitHub.
+name: CI
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    if: github.server_url == 'https://github.com'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@748248ddd2a24f49513d8f472f81c3a07d4d50e1 # v4.4.4
+      - name: Unit tests
+        run: ./gradlew --no-daemon testRootiestDebugUnitTest
+      - name: Lint
+        run: ./gradlew --no-daemon lintRootiestDebug
+      - name: Build debug APK
+        run: ./gradlew --no-daemon assembleRootiestDebug
+      - uses: actions/upload-artifact@v4
+        with:
+          name: app-debug
+          path: app/build/outputs/apk/rootiest/debug/*.apk
